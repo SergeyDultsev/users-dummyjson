@@ -1,0 +1,31 @@
+$color-primary: #2add1f;
+$color-text: #1E1E1E;
+$color-bg: #ffffff;
+$color-border: #303030;
+$color-error: #f44336;
+
+$color-modal-overlay: rgb(55 65 81 / 0.3);
+
+$container-max-width: 1400px;
+
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-modal: 400;
+$z-tooltip: 500;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-text: #{$color-text};
+  --color-bg: #{$color-bg};
+  --color-border: #{$color-border};
+  --color-error: #{$color-error};
+
+  --color-modal-overlay: #{$color-modal-overlay};
+
+  --container-max-width: $container-max-width;
+
+  --z-dropdown: #{$z-dropdown};
+  --z-sticky: #{$z-sticky};
+  --z-modal: #{$z-modal};
+  --z-tooltip: #{$z-tooltip};
+}
