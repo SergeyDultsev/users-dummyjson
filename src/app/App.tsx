@@ -1,17 +1,10 @@
-import { Route, Routes } from "react-router";
-import { routers } from "@app/router/routers.tsx";
+import UsersTable from "@/widgets/users-table/ui/UsersTable.tsx";
 
 const App = () => {
   return (
-      <Routes>
-          {routers.map(route => (
-              <Route
-                  path={route.path}
-                  element={route.element}
-                  key={route.path}
-              />
-          ))}
-      </Routes>
+      <section className={'container'}>
+          <UsersTable data={[]} />
+      </section>
   )
 }
 

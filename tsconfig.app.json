@@ -25,12 +25,10 @@
     "baseUrl": "src",
     "paths": {
       "@/*": ["*"],
-      "@assets/*": ["assets/*"],
       "@app/*": ["app/*"],
-      "@stores/*": ["stores/*"],
-      "@components/*": ["components/*"],
+      "@assets/*": ["assets/*"],
+      "@widgets/*": ["widgets/*"],
       "@hooks/*": ["hooks/*"],
-      "@pages/*": ["pages/*"],
       "@shared/*": ["shared/*"],
     }
   },

@@ -1,13 +1,13 @@
 import * as React from "react";
 
 import style from './UsersTable.module.scss';
-import { useResizeColumns } from "@shared/utils/useResizeColumns.ts";
+import { useResizeColumns } from "@hooks/useResizeColumns.ts";
 import {
     DEFAULT_WIDTHS_COLUMNS,
     MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
-} from "@components/users-table/config/users-table.config.ts";
+} from "@/widgets/users-table/config/users-table.config.ts";
 
 interface IUsersTableProps {
     data: object[];
