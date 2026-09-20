@@ -3,17 +3,15 @@ import { routers } from "@app/router/routers.tsx";
 
 const App = () => {
   return (
-      <section className={'container'}>
-          <Routes>
-              {routers.map(route => (
-                  <Route
-                      path={route.path}
-                      element={route.element}
-                      key={route.path}
-                  />
-              ))}
-          </Routes>
-      </section>
+      <Routes>
+          {routers.map(route => (
+              <Route
+                  path={route.path}
+                  element={route.element}
+                  key={route.path}
+              />
+          ))}
+      </Routes>
   )
 }
 

@@ -22,7 +22,7 @@ $z-tooltip: 500;
 
   --color-modal-overlay: #{$color-modal-overlay};
 
-  --container-max-width: $container-max-width;
+  --container-max-width: #{$container-max-width};
 
   --z-dropdown: #{$z-dropdown};
   --z-sticky: #{$z-sticky};
