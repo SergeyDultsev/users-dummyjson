@@ -1,4 +1,4 @@
-import { useState, MouseEvent as ReactMouseEvent } from "react";
+import { useState, type MouseEvent as ReactMouseEvent } from "react";
 
 type tColumnIndex = number;
 

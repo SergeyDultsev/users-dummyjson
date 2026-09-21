@@ -1,10 +1,21 @@
-$color-primary: #2add1f;
-$color-text: #1E1E1E;
+$color-primary: #2f6bff;
+$color-primary-soft: #eef4ff;
+$color-text: #1f2937;
+$color-text-muted: #6b7280;
 $color-bg: #ffffff;
-$color-border: #303030;
-$color-error: #f44336;
+$color-bg-subtle: #fafbfc;
+$color-border: #eef0f3;
+$color-border-strong: #e2e6ec;
+$color-error: #ef4444;
 
-$color-modal-overlay: rgb(55 65 81 / 0.3);
+$color-bg-table-row: #ffffff;
+$color-bg-table-row-hover: #f7f9fc;
+$color-bg-table-header: #fbfcfd;
+$color-bg-table-header-hover: #f2f5f9;
+$color-text-table-header: #6b7280;
+$color-text-table-header-hover: #1f2937;
+
+$color-modal-overlay: rgb(17 24 39 / 0.25);
 
 $container-max-width: 1400px;
 
@@ -19,6 +30,13 @@ $z-tooltip: 500;
   --color-bg: #{$color-bg};
   --color-border: #{$color-border};
   --color-error: #{$color-error};
+
+  --color-bg-table-row: #{$color-bg-table-row};
+  --color-bg-table-row-hover: #{$color-bg-table-row-hover};
+  --color-bg-table-header: #{$color-bg-table-header};
+  --color-bg-table-header-hover: #{$color-bg-table-header-hover};
+  --color-text-table-header: #{$color-text-table-header};
+  --color-text-table-header-hover: #{$color-text-table-header-hover};
 
   --color-modal-overlay: #{$color-modal-overlay};
 
