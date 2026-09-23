@@ -69,3 +69,10 @@ export interface IUser {
     crypto: ICrypto;
     role: string;
 }
+
+export interface IUsersResponse {
+    users: IUser[];
+    total: number;
+    skip: number;
+    limit: number;
+}
