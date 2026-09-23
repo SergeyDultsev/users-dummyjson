@@ -10,9 +10,9 @@ export const useAllUsers = () => {
     });
 }
 
-export const useGetUsers = (userId: number) => {
+export const useUserById = (userId: number) => {
     return useQuery<IUser>({
-        queryKey: userKeys.default(userId),
+        queryKey: userKeys.detail(userId),
         queryFn: () => fetchUserById(userId),
     });
 }

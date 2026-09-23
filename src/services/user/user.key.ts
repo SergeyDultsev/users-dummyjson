@@ -1,4 +1,4 @@
 export const userKeys = {
     all: ['users'] as const,
-    default: (userId: number) => [...userKeys.all, 'details', userId] as const,
+    detail: (userId: number) => [...userKeys.all, 'detail', userId] as const,
 }
