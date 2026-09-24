@@ -1,9 +1,9 @@
-import UsersTable from "@/widgets/users-table/ui/UsersTable.tsx";
+import UsersTable from "@/features/users/ui/users-table/ui/UsersTable.tsx";
 import UILoader from "@shared/ui/ui-loader/UILoader.tsx";
-import { useAllUsers } from "@/services/user/user.queries.ts";
+import { useAllUsers } from "@/features/users/api/user.queries.ts";
 import type { IUser } from "@shared/interface/IUser.ts";
-import { UserModal } from "@/components/user-modal/UserModal.tsx";
-import { useModal } from "@hooks/useModal.ts";
+import { UserModal } from "@/features/users/ui/user-modal/UserModal.tsx";
+import { useModal } from "@shared/hooks/useModal.ts";
 
 const App = () => {
     const { data, isLoading } = useAllUsers();

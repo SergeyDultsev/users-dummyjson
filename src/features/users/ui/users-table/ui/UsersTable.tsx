@@ -1,10 +1,10 @@
 import styles from './UsersTable.module.scss';
-import { useResizeColumns } from "@hooks/useResizeColumns.ts";
+import { useResizeColumns } from "@shared/hooks/useResizeColumns.ts";
 import {
     MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
-} from "@/widgets/users-table/config/users-table.config.ts";
+} from "@/features/users/ui/users-table/config/users-table.config.ts";
 
 import type { IUser } from "@shared/interface/IUser.ts";
 
