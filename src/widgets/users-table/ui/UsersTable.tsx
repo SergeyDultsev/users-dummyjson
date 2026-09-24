@@ -1,5 +1,3 @@
-import * as React from "react";
-
 import styles from './UsersTable.module.scss';
 import { useResizeColumns } from "@hooks/useResizeColumns.ts";
 import {
@@ -12,7 +10,7 @@ import type { IUser } from "@shared/interface/IUser.ts";
 
 interface IUsersTableProps {
     data: IUser[];
-    onClick?: () => void;
+    onClick?: (user: IUser) => void;
 }
 
 export const UsersTable: React.FC<IUsersTableProps> = (
@@ -52,19 +50,19 @@ export const UsersTable: React.FC<IUsersTableProps> = (
                 </tr>
             </thead>
             <tbody className={styles['table-body']}>
-                {data.map((item) => (
+                {data.map((user) => (
                     <tr
-                        key={item.id}
+                        key={user.id}
                         className={styles['table-row']}
+                        onClick={() => onClick?.(user)}
                     >
                         {USER_COLUMNS.map((col, index) => (
                             <td
                                 key={col.key}
                                 className={styles['table-cell']}
                                 style={{ width: columnWidths[index] }}
-                                onClick={() => onClick(item)}
                             >
-                                {col.render(item)}
+                                {col.render(user)}
                                 <div
                                     className={styles['resize-handle']}
                                     onMouseDown={handleMouseDown(index)}

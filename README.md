@@ -12,6 +12,7 @@
 - HTML
 - CSS/SCSS
 - Tanstack/React Query
+- BEM
 
 ## Установка
 

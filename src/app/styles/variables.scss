@@ -24,6 +24,12 @@ $z-sticky: 200;
 $z-modal: 400;
 $z-tooltip: 500;
 
+$radius-50: 50%;
+
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 20px;
+
 :root {
   --color-primary: #{$color-primary};
   --color-text: #{$color-text};
@@ -41,6 +47,12 @@ $z-tooltip: 500;
   --color-modal-overlay: #{$color-modal-overlay};
 
   --container-max-width: #{$container-max-width};
+
+  --radius-50: #{$radius-50};
+
+  --font-size-sm: #{$font-size-sm};
+  --font-size-md: #{$font-size-md};
+  --font-size-lg: #{$font-size-lg};
 
   --z-dropdown: #{$z-dropdown};
   --z-sticky: #{$z-sticky};

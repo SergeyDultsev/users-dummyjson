@@ -22,11 +22,13 @@ export const ModalProvider: React.FC<tModalProviderProps> = ({ children }) => {
     const [isOpen, setOpen] = useState<React.ReactNode | null>(null);
 
     const openModal = useCallback((modal: React.ReactNode) => {
-        setOpen(modal)
+        document.body.classList.add('no-scroll');
+        setOpen(modal);
     }, []);
 
     const closeModal = useCallback(() => {
-        setOpen(null)
+        document.body.classList.remove('no-scroll');
+        setOpen(null);
     }, []);
 
     const value = useMemo<tModalContext>(() => ({
@@ -44,12 +46,7 @@ export const ModalProvider: React.FC<tModalProviderProps> = ({ children }) => {
                     className={'modal-overlay'}
                     onClick={closeModal}
                 >
-                    <div
-                        className={'modal-content'}
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {isOpen}
-                    </div>
+                    {isOpen}
                 </div>
             )}
         </ModalContext.Provider>
