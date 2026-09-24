@@ -4,7 +4,7 @@ import {
     MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
-} from "@/features/users/ui/users-table/config/users-table.config.ts";
+} from "@/features/users-table/ui/users-table/config/users-table.config.ts";
 
 import type { IUser } from "@shared/interface/IUser.ts";
 

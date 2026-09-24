@@ -4,7 +4,7 @@ type tColumnIndex = number;
 
 interface IResizeColumns {
     columnWidths: number[];
-    handleMouseDown?: (columnIndex: tColumnIndex) => (event: ReactMouseEvent<HTMLElement>) => void;
+    handleMouseDown: (columnIndex: tColumnIndex) => (event: ReactMouseEvent<HTMLElement>) => void;
 }
 
 export const useResizeColumns = (

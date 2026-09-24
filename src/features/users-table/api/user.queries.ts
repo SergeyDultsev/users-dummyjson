@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { IUser, IUsersResponse } from "@shared/interface/IUser.ts";
-import { userKeys } from "@/features/users/api/user.key.ts";
-import { fetchUserById, fetchUsers } from "@/features/users/api/user.service.ts";
+import { userKeys } from "@/features/users-table/api/user.key.ts";
+import { fetchUserById, fetchUsers } from "@/features/users-table/api/user.service.ts";
 
 export const useAllUsers = () => {
     return useQuery<IUsersResponse>({

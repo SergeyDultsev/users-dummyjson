@@ -1,17 +1,17 @@
-import UsersTable from "@/features/users/ui/users-table/ui/UsersTable.tsx";
+import UsersTable from "@/features/users-table/ui/users-table/ui/UsersTable.tsx";
 import UILoader from "@shared/ui/ui-loader/UILoader.tsx";
-import { useAllUsers } from "@/features/users/api/user.queries.ts";
+import { useAllUsers } from "@/features/users-table/api/user.queries.ts";
 import type { IUser } from "@shared/interface/IUser.ts";
-import { UserModal } from "@/features/users/ui/user-modal/UserModal.tsx";
+import { UserModal } from "@/features/users-table/ui/user-modal/UserModal.tsx";
 import { useModal } from "@shared/hooks/useModal.ts";
 
 const App = () => {
     const { data, isLoading } = useAllUsers();
 
-    const { openModal } = useModal();
+    const modal = useModal();
 
     const openUserModal = (user: IUser) => {
-        openModal(<UserModal user={user} />);
+        modal?.openModal(<UserModal user={user} />);
     };
 
     return (
