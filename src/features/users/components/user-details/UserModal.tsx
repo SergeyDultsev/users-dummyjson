@@ -18,11 +18,17 @@ export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
 
             <div className={style['user-modal__body']}>
                 <section className={style['user-modal__info']}>
+
                     <h3
                         className={style['user-modal__info-title']}
                     >
                         Основная информация
                     </h3>
+
+                    <article className={style['user-modal__info-row']}>
+                        <span className={style['user-modal__info-description']}>Роль:</span>
+                        <span className={style['user-modal__info-text']}>{user.role}</span>
+                    </article>
 
                     <article className={style['user-modal__info-row']}>
                         <span className={style['user-modal__info-description']}>Возраст:</span>
@@ -53,9 +59,11 @@ export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
                         <span className={style['user-modal__info-description']}>Университет:</span>
                         <span className={style['user-modal__info-text']}>{user.university}</span>
                     </article>
+
                 </section>
 
                 <section className={style['user-modal__info']}>
+
                     <h3
                         className={style['user-modal__info-title']}
                     >
@@ -76,9 +84,11 @@ export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
                         <span className={style['user-modal__info-description']}>Имя пользователя:</span>
                         <span className={style['user-modal__info-text']}>{user.username}</span>
                     </article>
+
                 </section>
 
                 <section className={style['user-modal__info']}>
+
                     <h3
                         className={style['user-modal__info-title']}
                     >
@@ -104,9 +114,11 @@ export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
                         <span className={style['user-modal__info-description']}>Индекс:</span>
                         <span className={style['user-modal__info-text']}>{user.address?.postalCode}</span>
                     </article>
+
                 </section>
 
                 <section className={style['user-modal__info']}>
+
                     <h3
                         className={style['user-modal__info-title']}
                     >
@@ -152,6 +164,7 @@ export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
                         <span className={style['user-modal__info-description']}>Индекс:</span>
                         <span className={style['user-modal__info-text']}>{user.company?.address.postalCode}</span>
                     </article>
+
                 </section>
 
             </div>

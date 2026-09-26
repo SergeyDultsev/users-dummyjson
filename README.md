@@ -8,27 +8,17 @@
 - Только FetchAPI для HTTP-запросов
 
 ## Технологии
-- TypeScript (React)
-- HTML
-- CSS/SCSS
-- Tanstack/React Query
-- BEM
-- Feature-module
+- React 19 + TypeScript
+- TanStack Query — серверное состояние
+- FetchAPI — HTTP-запросы
+- SCSS Modules — стили
+- BEM -методология написания CSS классов
+- Vite — сборка
 
-## Архитектура
-
-### Структура
+## Структура проекта
 --- Описать
 
-### Работа с серверным состоянием
-Использую TanStack Query, потому что:
-- кеширование и ретраи из коробки
-- обработка loading/error states без ручных флагов
-- queryKey зависит от сортировки/фильтров/пагинации — при изменении
-  автоматически идёт новый запрос
-
-## Установка
-
+## Как запустить
 ```bash
 # Клонирование
 git clone https://github.com/SergeyDultsev/infotecs-test-2026

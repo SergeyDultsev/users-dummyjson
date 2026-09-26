@@ -1,13 +1,11 @@
-import * as React from "react";
-
 import styles from "./UIButton.module.scss";
 
 interface IPropsButton {
     onClick?: () => void;
-    text: string;
+    text?: number | string;
     icon?: React.ReactNode;
     disabled?: boolean;
-    isActive: boolean;
+    isActive?: boolean;
 }
 
 export const UIButton: React.FC<IPropsButton> = (
