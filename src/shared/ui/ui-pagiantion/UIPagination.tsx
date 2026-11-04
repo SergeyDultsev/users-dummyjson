@@ -37,65 +37,79 @@ export const UIPagination: React.FC<IPropsPagination> = ({
       <section className={styles['pagination-bar']}>
 
           <div className={styles['pagination-bar__left']}>
-              <UIButton
-                  icon={<UILeftIcon />}
+              <button
+                  className={styles['pagination-bar__button']}
                   onClick={onPrev}
-                  disabled={currentPage <= 1}
-              />
+                  disabled={currentPage === 1}
+              >
+                  <UILeftIcon />
+              </button>
 
               {start > 1 && (
                   <>
-                      <UIButton
-                          text={1}
+                      <button
+                          className={styles['pagination-bar__button']}
                           onClick={() => onPageChange(1)}
-                      />
+                      >
+                          1
+                      </button>
                       {start > 2 && <span className={styles['pagination-ellipsis']}>...</span>}
                   </>
               )}
 
               {pages.map((page) => (
-                  <UIButton
+                  <button
                       key={page}
-                      text={page}
+                      className={currentPage === page ? styles['pagination-bar__button__active'] : styles['pagination-bar__button']}
                       onClick={() => onPageChange(page)}
-                      isActive={currentPage === page}
-                  />
+                  >
+                      {page}
+                  </button>
               ))}
 
               {end < totalPages && (
                   <>
                       {end < totalPages - 1 && <span className={styles['pagination-ellipsis']}>...</span>}
-                      <UIButton
-                          text={totalPages}
+                      <button
+                          className={styles['pagination-bar__button']}
                           onClick={() => onPageChange(totalPages)}
-                      />
+                      >
+                          {totalPages}
+                      </button>
                   </>
               )}
 
-              <UIButton
-                  icon={<UIRightIcon />}
+              <button
+                  className={styles['pagination-bar__button']}
                   onClick={onNext}
                   disabled={currentPage >= totalPages}
-              />
+              >
+                  <UIRightIcon />
+              </button>
           </div>
 
           <div className={styles['pagination-bar__right']}>
               Показать
-              <select
-                  value={limit}
-                  onChange={(e) => onPerPageChange(Number(e.target.value))}
+              <div
+                  className={styles['select-wrapper']}
               >
-                  {VARIANTS_PER_PAGE.map((item: number) => {
-                      return (
-                          <option
-                              value={item}
-                              key={item}
-                          >
-                              {item}
-                          </option>
-                      )
-                  })}
-              </select>
+                  <select
+                      className={styles['custom-select']}
+                      value={limit}
+                      onChange={(e) => onPerPageChange(Number(e.target.value))}
+                  >
+                      {VARIANTS_PER_PAGE.map((item: number) => {
+                          return (
+                              <option
+                                  value={item}
+                                  key={item}
+                              >
+                                  {item}
+                              </option>
+                          )
+                      })}
+                  </select>
+              </div>
               из {total}
           </div>
       </section>

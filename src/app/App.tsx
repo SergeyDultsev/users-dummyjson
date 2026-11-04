@@ -17,7 +17,7 @@ const App = () => {
 
     const { data, isLoading, error } = useAllUsers(
         pagination.perPage,
-        pagination.page,
+        (pagination.page - 1) * pagination.perPage,
     );
 
     const totalPages = Math.ceil(
