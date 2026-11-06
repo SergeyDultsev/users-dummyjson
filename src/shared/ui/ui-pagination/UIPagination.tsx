@@ -4,6 +4,7 @@ import { UIRightIcon } from "@shared/ui/ui-icon/UIRightIcon.tsx";
 import { UILeftIcon } from "@shared/ui/ui-icon/UILeftIcon.tsx";
 import { DEFAULT_PAGES, VARIANTS_PER_PAGE } from "@shared/api/api.config.ts";
 import { getVisiblePages } from "@shared/utils/getVisiblePages.ts";
+import {UIButton} from "@shared/ui/ui-button/UIButton.tsx";
 
 interface IPropsPagination {
     totalPages: number;
@@ -36,55 +37,46 @@ export const UIPagination: React.FC<IPropsPagination> = ({
       <section className={styles['pagination-bar']}>
 
           <div className={styles['pagination-bar__left']}>
-              <button
-                  className={styles['pagination-bar__button']}
+              <UIButton
                   onClick={onPrev}
                   disabled={currentPage === 1}
-              >
-                  <UILeftIcon />
-              </button>
+                  icon={<UILeftIcon />}
+              />
 
               {start > 1 && (
                   <>
-                      <button
-                          className={styles['pagination-bar__button']}
+                      <UIButton
                           onClick={() => onPageChange(1)}
-                      >
-                          1
-                      </button>
+                          text={1}
+                      />
                       {start > 2 && <span className={styles['pagination-ellipsis']}>...</span>}
                   </>
               )}
 
               {pages.map((page) => (
-                  <button
+                  <UIButton
                       key={page}
-                      className={currentPage === page ? styles['pagination-bar__button__active'] : styles['pagination-bar__button']}
                       onClick={() => onPageChange(page)}
-                  >
-                      {page}
-                  </button>
+                      isActive={currentPage === page}
+                      text={page}
+                  />
               ))}
 
               {end < totalPages && (
                   <>
                       {end < totalPages - 1 && <span className={styles['pagination-ellipsis']}>...</span>}
-                      <button
-                          className={styles['pagination-bar__button']}
+                      <UIButton
                           onClick={() => onPageChange(totalPages)}
-                      >
-                          {totalPages}
-                      </button>
+                          text={totalPages - 1}
+                      />
                   </>
               )}
 
-              <button
-                  className={styles['pagination-bar__button']}
+              <UIButton
                   onClick={onNext}
                   disabled={currentPage >= totalPages}
-              >
-                  <UIRightIcon />
-              </button>
+                  icon={<UIRightIcon />}
+              />
           </div>
 
           <div className={styles['pagination-bar__right']}>

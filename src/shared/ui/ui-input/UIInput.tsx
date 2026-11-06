@@ -1,5 +1,3 @@
-import * as React from "react";
-
 import styles from './UIInput.module.scss';
 
 type tInputType = 'text' | 'search';
@@ -25,10 +23,16 @@ const UIInput: React.FC<IInputProps> = (
         onChange,
     }
 ) => {
+
+    const className = [
+        styles['input'],
+        variant && styles[`input__${variant}`],
+    ].filter(Boolean).join(' ');
+
     return (
         <label>
             <input
-                className={styles[`input__${variant}`]}
+                className={className}
                 type={type}
                 placeholder={placeholder}
                 required={required}

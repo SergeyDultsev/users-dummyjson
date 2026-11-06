@@ -25,7 +25,7 @@ export const fetchUsers = async (
     })
 
     if (!response.ok) {
-        throw new Error(`Failed to fetch users: ${response.status} ${response.statusText}`);
+        throw new Error(`HTTP ошибка! статус: ${response.status} ${response.statusText}`);
     }
 
     return response.json();

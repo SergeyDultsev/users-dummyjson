@@ -130,6 +130,14 @@ $z-tooltip: 500;
   --color-warning: #{$color-warning};
   --color-info: #{$color-info};
 
+  // Radius
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+  --radius-full: #{$radius-full};
+  --radius-circle: #{$radius-circle};
+
   // Components
   --color-table-row-hover: #{$color-table-row-hover};
   --color-table-header: #{$color-table-header};

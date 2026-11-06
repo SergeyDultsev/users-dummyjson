@@ -29,6 +29,14 @@ export const UsersTable: React.FC<IUsersTableProps> = (
         MIN_COLUMN_WIDTH
     );
 
+    if (data.length === 0) {
+        return (
+            <div className={styles['table-message']}>
+                Пусто
+            </div>
+        );
+    }
+
     return (
         <table className={styles['table']}>
             <thead className={styles['table-head']}>

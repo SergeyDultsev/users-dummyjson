@@ -56,3 +56,26 @@ body.no-scroll {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ширина всей полосы прокрутки */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* Дорожка (фон, по которому двигается бегунок) */
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+  border-radius: 10px;
+}
+
+/* Сам бегунок (за который тянут) */
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+}
+
+/* Изменение цвета бегунка при наведении */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-hover);
+}

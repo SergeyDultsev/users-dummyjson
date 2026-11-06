@@ -49,7 +49,6 @@ export interface IUser {
     email: string;
     phone: string;
     username: string;
-    password: string;
     birthDate: string;
     image: string;
     bloodGroup: string;
@@ -64,7 +63,6 @@ export interface IUser {
     bank: IBank;
     company: ICompany;
     ein: string;
-    ssn: string;
     userAgent: string;
     crypto: ICrypto;
     role: string;

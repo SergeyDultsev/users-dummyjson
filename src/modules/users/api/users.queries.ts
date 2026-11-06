@@ -8,7 +8,7 @@ export const useAllUsers = (
     search: string = '',
 ) => {
     return useQuery<IUsersResponse>({
-        queryKey: ['users', { limit, skip }],
+        queryKey: ['users', { limit, skip, search }],
         queryFn: () => fetchUsers(
             limit,
             skip,
