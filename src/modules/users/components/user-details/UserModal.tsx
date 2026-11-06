@@ -1,5 +1,5 @@
 import style from './UserModal.module.scss';
-import type { IUser } from "@shared/interface/IUser.ts";
+import type { IUser } from "@modules/users";
 
 export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
     return (
@@ -171,4 +171,6 @@ export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
 
         </section>
     );
-}
+};
+
+export default UserModal;

@@ -4,9 +4,8 @@ import {
     MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
-} from "@/features/users/components/users-table/config/users-table.config.ts";
-
-import type { IUser } from "@shared/interface/IUser.ts";
+} from "@/modules/users/components/users-table/config/users-table.config.ts";
+import type { IUser } from "@modules/users";
 
 interface IUsersTableProps {
     data: IUser[];

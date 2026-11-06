@@ -15,7 +15,7 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
       '@app': path.resolve(__dirname, 'src/app'),
       '@assets': path.resolve(__dirname, 'src/assets'),
-      '@features': path.resolve(__dirname, 'src/widgets'),
+      '@modules': path.resolve(__dirname, 'src/modules'),
       '@shared': path.resolve(__dirname, 'src/shared'),
     },
   },

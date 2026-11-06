@@ -27,8 +27,7 @@
       "@/*": ["*"],
       "@app/*": ["app/*"],
       "@assets/*": ["assets/*"],
-      "@widgets/*": ["widgets/*"],
-      "@hooks/*": ["hooks/*"],
+      "@modules/*": ["modules/*"],
       "@shared/*": ["shared/*"],
     }
   },

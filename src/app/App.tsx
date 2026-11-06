@@ -1,11 +1,8 @@
-import UsersTable from "@/features/users/components/users-table/ui/UsersTable.tsx";
 import UILoader from "@shared/ui/ui-loader/UILoader.tsx";
-import { useAllUsers } from "@/features/users/api/users.queries.ts";
-import type { IUser } from "@shared/interface/IUser.ts";
-import { UserModal } from "@/features/users/components/user-details/UserModal.tsx";
 import { useModal } from "@shared/hooks/useModal.ts";
 import { UIPagination } from "@shared/ui/ui-pagiantion/UIPagination.tsx";
 import { usePagination } from "@shared/hooks/usePagination.ts";
+import { UsersTable, useAllUsers, UserModal, type IUser } from "@modules/users";
 
 const App = () => {
     const pagination = usePagination();

@@ -1,6 +1,5 @@
 import styles from './UIPagination.module.scss';
 
-import { UIButton } from "@shared/ui/ui-button/UIButton.tsx";
 import { UIRightIcon } from "@shared/ui/ui-icon/UIRightIcon.tsx";
 import { UILeftIcon } from "@shared/ui/ui-icon/UILeftIcon.tsx";
 import { DEFAULT_PAGES, VARIANTS_PER_PAGE } from "@shared/api/api.config.ts";
