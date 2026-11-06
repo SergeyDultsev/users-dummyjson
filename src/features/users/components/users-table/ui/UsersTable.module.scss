@@ -23,7 +23,7 @@
 
   &-row {
     cursor: pointer;
-    background-color: var(--color-bg-table-row);
+    background-color: var(--color-table-row);
     transition: background-color 0.15s ease;
     font-size: 14px;
 
@@ -32,7 +32,7 @@
     }
 
     &:hover {
-      background-color: var(--color-bg-table-row-hover);
+      background-color: var(--color-table-row-hover);
     }
   }
 
@@ -44,8 +44,8 @@
     white-space: nowrap;
     min-width: 50px;
     position: relative;
-    background-color: var(--color-bg-table-header);
-    color: var(--color-text-table-header);
+    background-color: var(--color-table-header);
+    color: var(--color-text-secondary);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -55,13 +55,9 @@
     transition: color 0.15s ease, background-color 0.15s ease;
 
     &:hover {
-      color: var(--color-text-table-header-hover);
-      background-color: var(--color-bg-table-header-hover);
+      color: var(--color-text-primary);
+      background-color: var(--color-table-header-hover);
     }
-  }
-
-  &-body {
-    background-color: var(--color-bg);
   }
 
   &-cell {

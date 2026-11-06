@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@app/styles/global.scss'
+import '@app/styles/main.scss'
 import App from './App.tsx'
 import AppProviders from "./providers/AppProviders.tsx";
 

@@ -1,0 +1,147 @@
+// ========================================
+// BRAND
+// ========================================
+$color-primary: #2f6bff;
+$color-primary-hover: #2458db;
+$color-primary-soft: #eef4ff;
+
+// ========================================
+// TEXT
+// ========================================
+$color-text-primary: #1f2937;
+$color-text-secondary: #6b7280;
+$color-text-disabled: #9ca3af;
+$color-text-placeholder: #9ca3af;
+
+// ========================================
+// SURFACE
+// ========================================
+$color-surface: #ffffff;
+$color-surface-subtle: #fafbfc;
+$color-surface-hover: #f3f6fa;
+
+// ========================================
+// BORDER
+// ========================================
+$color-border: #eef0f3;
+$color-border-strong: #e2e6ec;
+
+// ========================================
+// STATUS
+// ========================================
+$color-error: #ef4444;
+$color-success: #16a34a;
+$color-warning: #f59e0b;
+$color-info: #3b82f6;
+
+// ========================================
+// COMPONENTS
+// ========================================
+// Table
+$color-table-row-hover: #eff4ff;
+$color-table-header: #fbfcfd;
+$color-table-header-hover: #f2f5f9;
+
+// Modal
+$color-modal-overlay: rgb(17 24 39 / 0.25);
+
+// ========================================
+// SPACING
+// ========================================
+$spacing-1: 4px;
+$spacing-2: 8px;
+$spacing-3: 12px;
+$spacing-4: 16px;
+$spacing-5: 20px;
+$spacing-6: 24px;
+$spacing-8: 32px;
+$spacing-10: 40px;
+$spacing-12: 48px;
+
+// ========================================
+// TYPOGRAPHY
+// ========================================
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-2xl: 24px;
+$font-size-3xl: 30px;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-sm: 1.25;
+$line-height-md: 1.5;
+$line-height-lg: 1.75;
+
+// ========================================
+// RADIUS
+// ========================================
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-full: 9999px;
+$radius-circle: 50%;
+
+// ========================================
+// LAYOUT
+// ========================================
+$container-max-width: 1400px;
+
+
+// ========================================
+// Z-INDEX
+// ========================================
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-modal: 400;
+$z-tooltip: 500;
+
+
+:root {
+  // Brand
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-primary-soft: #{$color-primary-soft};
+
+  // Text
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-disabled: #{$color-text-disabled};
+  --color-text-placeholder: #{$color-text-placeholder};
+
+  // Surface
+  --color-surface: #{$color-surface};
+  --color-surface-subtle: #{$color-surface-subtle};
+  --color-surface-hover: #{$color-surface-hover};
+
+  // Border
+  --color-border: #{$color-border};
+  --color-border-strong: #{$color-border-strong};
+
+  // Status
+  --color-error: #{$color-error};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-info: #{$color-info};
+
+  // Components
+  --color-table-row-hover: #{$color-table-row-hover};
+  --color-table-header: #{$color-table-header};
+  --color-table-header-hover: #{$color-table-header-hover};
+  --color-modal-overlay: #{$color-modal-overlay};
+
+  // Layout
+  --container-max-width: #{$container-max-width};
+
+  // Z-index
+  --z-dropdown: #{$z-dropdown};
+  --z-sticky: #{$z-sticky};
+  --z-modal: #{$z-modal};
+  --z-tooltip: #{$z-tooltip};
+}
