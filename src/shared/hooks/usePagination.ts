@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DEFAULT_PER_PAGE, START_PAGE } from "@shared/api/api.config.ts";
+import { DEFAULT_PER_PAGE, START_PAGE } from "@/shared";
 
 export const usePagination = () => {
     const [page, setPage] = useState<number>(START_PAGE);

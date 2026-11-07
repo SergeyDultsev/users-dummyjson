@@ -8,7 +8,7 @@ interface IPropsButton {
     isActive?: boolean;
 }
 
-export const UIButton: React.FC<IPropsButton> = (
+const UIButton: React.FC<IPropsButton> = (
     {
         onClick,
         text,
@@ -33,3 +33,5 @@ export const UIButton: React.FC<IPropsButton> = (
         </button>
     );
 };
+
+export default UIButton;

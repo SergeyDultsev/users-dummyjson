@@ -1,10 +1,6 @@
-import UILoader from "@shared/ui/ui-loader/UILoader.tsx";
-import { useModal } from "@shared/hooks/useModal.ts";
-import { UIPagination } from "@shared/ui/ui-pagination/UIPagination.tsx";
-import { usePagination } from "@shared/hooks/usePagination.ts";
-import { UsersTable, useAllUsers, UserModal, type IUser } from "@modules/users";
 import { useState } from "react";
-import UIInput from "@shared/ui/ui-input/UIInput.tsx";
+import { UsersTable, useAllUsers, UserModal, type IUser } from "@modules/users";
+import { UIInput, UILoader, UIPagination, useModal, usePagination } from "@/shared";
 
 const App = () => {
     const pagination = usePagination();

@@ -1,10 +1,8 @@
 import styles from './UIPagination.module.scss';
 
-import { UIRightIcon } from "@shared/ui/ui-icon/UIRightIcon.tsx";
-import { UILeftIcon } from "@shared/ui/ui-icon/UILeftIcon.tsx";
 import { DEFAULT_PAGES, VARIANTS_PER_PAGE } from "@shared/api/api.config.ts";
 import { getVisiblePages } from "@shared/utils/getVisiblePages.ts";
-import {UIButton} from "@shared/ui/ui-button/UIButton.tsx";
+import { UIButton, UILeftIcon, UIRightIcon } from "@/shared";
 
 interface IPropsPagination {
     totalPages: number;
@@ -17,7 +15,7 @@ interface IPropsPagination {
     onPerPageChange: (page: number) => void;
 }
 
-export const UIPagination: React.FC<IPropsPagination> = ({
+const UIPagination: React.FC<IPropsPagination> = ({
     totalPages,
     total,
     currentPage,
@@ -106,3 +104,5 @@ export const UIPagination: React.FC<IPropsPagination> = ({
       </section>
     );
 }
+
+export default UIPagination;

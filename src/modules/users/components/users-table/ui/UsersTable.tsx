@@ -1,5 +1,5 @@
 import styles from './UsersTable.module.scss';
-import { useResizeColumns } from "@shared/hooks/useResizeColumns.ts";
+import { useResizeColumns } from "@/shared";
 import {
     MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
