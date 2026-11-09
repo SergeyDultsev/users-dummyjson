@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { UsersTable, useAllUsers, UserModal, type IUser } from "@modules/users";
-import { UIInput, UILoader, UIPagination, useModal, usePagination } from "@/shared";
+import { UIInput, UILoader, UIPagination, useDebounce, useModal, usePagination } from "@/shared";
 
 const App = () => {
     const pagination = usePagination();
@@ -18,8 +18,12 @@ const App = () => {
     );
 
     const handleSearch = (value: string) => {
-        setSearch(value)
+        debounceSearch(value);
     }
+
+    const debounceSearch = useDebounce((value: string) => {
+        setSearch(value);
+    })
 
     const totalPages = Math.ceil(
         (data?.total ?? 0) / pagination.perPage
