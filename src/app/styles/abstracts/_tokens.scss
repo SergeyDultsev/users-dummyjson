@@ -115,6 +115,15 @@ $z-tooltip: 500;
   --color-text-disabled: #{$color-text-disabled};
   --color-text-placeholder: #{$color-text-placeholder};
 
+  // Font
+  --font-size-xs: #{$font-size-xs};
+  --font-size-sm: #{$font-size-sm};
+  --font-size-md: #{$font-size-md};
+  --font-size-lg: #{$font-size-lg};
+  --font-size-xl: #{$font-size-xl};
+  --font-size-2xl: #{$font-size-2xl};
+  --font-size-3xl: #{$font-size-3xl};
+
   // Surface
   --color-surface: #{$color-surface};
   --color-surface-subtle: #{$color-surface-subtle};
