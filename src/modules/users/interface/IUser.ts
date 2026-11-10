@@ -74,3 +74,9 @@ export interface IUsersResponse {
     skip: number;
     limit: number;
 }
+
+export interface IUserQuery {
+    search: string;
+    sort: string | null;
+    filter: string | null;
+}

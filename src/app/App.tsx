@@ -1,33 +1,21 @@
-import { useState } from "react";
-import { UsersTable, useAllUsers, UserModal, type IUser } from "@modules/users";
-import { UIInput, UILoader, UIPagination, useDebounce, useModal, usePagination } from "@/shared";
+import { type IUser, UserModal, UsersTable, useUsersQuery } from "@modules/users";
+import { UIInput, UILoader, UIPagination, useModal } from "@/shared";
 
 const App = () => {
-    const pagination = usePagination();
     const modal = useModal();
-    const [search, setSearch] = useState<string>('');
+
+    const {
+        data,
+        isLoading,
+        error,
+        pagination,
+        updateSearch,
+        totalPages,
+    } = useUsersQuery();
 
     const openUserModal = (user: IUser) => {
         modal?.openModal(<UserModal user={user} />);
     };
-
-    const { data, isLoading, error } = useAllUsers(
-        pagination.perPage,
-        (pagination.page - 1) * pagination.perPage,
-        search,
-    );
-
-    const handleSearch = (value: string) => {
-        debounceSearch(value);
-    }
-
-    const debounceSearch = useDebounce((value: string) => {
-        setSearch(value);
-    })
-
-    const totalPages = Math.ceil(
-        (data?.total ?? 0) / pagination.perPage
-    );
 
     if (error) {
         return (
@@ -52,7 +40,7 @@ const App = () => {
                 placeholder={'Поиск'}
                 type={'search'}
                 variant={'search'}
-                onChange={(s) => handleSearch(s)}
+                onChange={(s) => updateSearch(s)}
             />
 
             <UsersTable
@@ -75,4 +63,4 @@ const App = () => {
     )
 }
 
-export default App
+export default App;

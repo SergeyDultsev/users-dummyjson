@@ -4,4 +4,8 @@ export { default as UserModal } from './components/user-details/ui/UserModal';
 
 export { useAllUsers } from './api/users.queries';
 
-export type { IUser } from './interface/IUser';
+export { useUsersQuery } from './hooks/useUsersQuery.ts';
+
+export type { IUser, IUserQuery } from './interface/IUser';
+
+export { DEFAULT_USERS_QUERY } from  './api/users.constants.ts'
