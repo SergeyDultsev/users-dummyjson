@@ -9,6 +9,7 @@ const App = () => {
         isLoading,
         error,
         pagination,
+        updateQuery,
         updateSearch,
         totalPages,
     } = useUsersQuery();
@@ -45,7 +46,8 @@ const App = () => {
 
             <UsersTable
                 data={data?.users ?? []}
-                onClick={openUserModal}
+                showUser={openUserModal}
+                sortKeys={updateQuery}
             />
 
             <UIPagination

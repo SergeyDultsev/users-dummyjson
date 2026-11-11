@@ -1,15 +1,22 @@
-import type { IUsersResponse } from "@modules/users/interface/IUser.ts";
+import type { IUserSort, IUsersResponse } from "@modules/users/interface/IUser.ts";
 
 export const fetchUsers = async (
     limit: number,
     skip: number,
     search: string,
+    sortBy: IUserSort[],
 ): Promise<IUsersResponse> => {
     const apiUrl = import.meta.env.VITE_API_URL;
     const params = new URLSearchParams();
 
     if (limit != null) params.set('limit', String(limit));
     if (skip != null) params.set('skip', String(skip));
+    if (sortBy != null) {
+        sortBy.forEach((item) => {
+            params.set('sortBy', String(item.field));
+            params.set('order', String(item.order));
+        })
+    }
 
     const hasSearch =  search.trim().length > 0;
     if (hasSearch) params.set('q', search.trim());

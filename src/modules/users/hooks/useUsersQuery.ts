@@ -10,6 +10,7 @@ export const useUsersQuery = () => {
         pagination.perPage,
         (pagination.page - 1) * pagination.perPage,
         query.search,
+        query.sortBy
     );
 
     const updateQuery = (updQuery: Partial<IUserQuery>) => {
@@ -30,6 +31,7 @@ export const useUsersQuery = () => {
         isLoading,
         error,
         pagination,
+        updateQuery,
         updateSearch,
         totalPages,
     }

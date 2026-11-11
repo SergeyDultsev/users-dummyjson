@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styles from './UsersTable.module.scss';
 import { useResizeColumns } from "@/shared";
 import {
@@ -5,19 +6,27 @@ import {
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
 } from "@/modules/users/components/users-table/config/users-table.config.ts";
-import type { IUser } from "@modules/users";
+import type {IUser, IUserQuery, IUserSort} from "@modules/users";
 
 interface IUsersTableProps {
     data: IUser[];
-    onClick?: (user: IUser) => void;
+    showUser?: (user: IUser) => void;
+    sortKeys?: (query: Partial<IUserQuery>) => void;
+}
+
+interface tUsersSort {
+    key: string,
+    sort: 'asc' | 'desc'
 }
 
 export const UsersTable: React.FC<IUsersTableProps> = (
     {
         data,
-        onClick,
+        showUser,
+        sortKeys,
     }) =>
 {
+    const [sort, setSort] = useState<tUsersSort[]>([]);
 
     const columns: number[] = USER_COLUMNS.map((column) => {
         return column.widthColumn;
@@ -28,6 +37,28 @@ export const UsersTable: React.FC<IUsersTableProps> = (
         MAX_COLUMN_WIDTH,
         MIN_COLUMN_WIDTH
     );
+
+    const toggleSort = (key: string) => {
+        const existing = sort.find(item => item.key === key);
+        let next: tUsersSort[];
+
+
+        if (!existing) {
+            next = [...sort, { key, sort: 'desc' }];
+        } else if (existing.sort === 'desc') {
+            next = sort.map(i => i.key === key ? { ...i, sort: 'asc' } : i);
+        } else {
+            next = sort.filter(i => i.key !== key);
+        }
+
+        setSort(next);
+        sortKeys?.({
+            sortBy: next.map(item => ({
+                field: item.key as IUserSort['field'],
+                order: item.sort,
+            })),
+        })
+    }
 
     if (data.length === 0) {
         return (
@@ -46,6 +77,7 @@ export const UsersTable: React.FC<IUsersTableProps> = (
                             key={col.key}
                             className={styles['table-header']}
                             style={{ width: columnWidths[idx] }}
+                            onClick={() => toggleSort(col.key)}
                         >
                             {col.label}
                             <div
@@ -61,7 +93,7 @@ export const UsersTable: React.FC<IUsersTableProps> = (
                     <tr
                         key={user.id}
                         className={styles['table-row']}
-                        onClick={() => onClick?.(user)}
+                        onClick={() => showUser?.(user)}
                     >
                         {USER_COLUMNS.map((col, index) => (
                             <td

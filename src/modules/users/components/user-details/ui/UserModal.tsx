@@ -58,7 +58,10 @@ export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
                                     }
                                 >
                                     {section.fields.map((field) => (
-                                        <article className={styles['user-modal__info-row']}>
+                                        <article
+                                            className={styles['user-modal__info-row']}
+                                            key={field.label}
+                                        >
                                             <span className={styles['user-modal__info-description']}>{field.label}:</span>
                                             <span className={styles['user-modal__info-text']}>{field.value}</span>
                                         </article>
