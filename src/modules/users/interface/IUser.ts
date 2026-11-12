@@ -75,15 +75,15 @@ export interface IUsersResponse {
     limit: number;
 }
 
-type SortOrder = 'asc' | 'desc';
+type tSortOrder = 'asc' | 'desc';
 
 export interface IUserSort {
-    field: 'role' | 'firstName' | 'lastName' | 'age' | 'height' | 'weight';
-    order: SortOrder;
+    field: 'role' | 'firstName' | 'lastName' | 'maidenName' | 'gender' | 'age' | 'height' | 'weight';
+    order: tSortOrder;
 }
 
 export interface IUserQuery {
     search: string;
-    sortBy: IUserSort[];
+    sortBy: IUserSort | null;
     filter: string | null;
 }

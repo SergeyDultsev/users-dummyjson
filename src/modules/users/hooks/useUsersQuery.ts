@@ -1,6 +1,8 @@
 import { useDebounce, usePagination } from "@/shared";
 import { useState } from "react";
-import { DEFAULT_USERS_QUERY, type IUserQuery, useAllUsers } from "@modules/users";
+import { DEFAULT_USERS_QUERY } from "@modules/users";
+import { useAllUsers } from "@modules/users";
+import type { IUserQuery } from "@modules/users";
 
 export const useUsersQuery = () => {
     const pagination = usePagination();

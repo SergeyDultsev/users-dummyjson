@@ -4,7 +4,7 @@ export const fetchUsers = async (
     limit: number,
     skip: number,
     search: string,
-    sortBy: IUserSort[],
+    sortBy: IUserSort,
 ): Promise<IUsersResponse> => {
     const apiUrl = import.meta.env.VITE_API_URL;
     const params = new URLSearchParams();
@@ -12,10 +12,8 @@ export const fetchUsers = async (
     if (limit != null) params.set('limit', String(limit));
     if (skip != null) params.set('skip', String(skip));
     if (sortBy != null) {
-        sortBy.forEach((item) => {
-            params.set('sortBy', String(item.field));
-            params.set('order', String(item.order));
-        })
+        params.set('sortBy', String(sortBy.field));
+        params.set('order', String(sortBy.order));
     }
 
     const hasSearch =  search.trim().length > 0;

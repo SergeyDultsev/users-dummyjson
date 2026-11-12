@@ -14,11 +14,6 @@ interface IUsersTableProps {
     sortKeys?: (query: Partial<IUserQuery>) => void;
 }
 
-interface tUsersSort {
-    key: string,
-    sort: 'asc' | 'desc'
-}
-
 export const UsersTable: React.FC<IUsersTableProps> = (
     {
         data,
@@ -26,7 +21,7 @@ export const UsersTable: React.FC<IUsersTableProps> = (
         sortKeys,
     }) =>
 {
-    const [sort, setSort] = useState<tUsersSort[]>([]);
+    const [sort, setSort] = useState<IUserSort | null>(null);
 
     const columns: number[] = USER_COLUMNS.map((column) => {
         return column.widthColumn;
@@ -38,25 +33,20 @@ export const UsersTable: React.FC<IUsersTableProps> = (
         MIN_COLUMN_WIDTH
     );
 
-    const toggleSort = (key: string) => {
-        const existing = sort.find(item => item.key === key);
-        let next: tUsersSort[];
+    const toggleSort = (key: IUserSort['field']) => {
+        let next: IUserSort | null;
 
-
-        if (!existing) {
-            next = [...sort, { key, sort: 'desc' }];
-        } else if (existing.sort === 'desc') {
-            next = sort.map(i => i.key === key ? { ...i, sort: 'asc' } : i);
+        if (sort?.field !== key) {
+            next = { field: key, order: 'desc' };
+        } else if (sort?.order === 'desc') {
+            next = { field: key, order: 'asc' };
         } else {
-            next = sort.filter(i => i.key !== key);
+            next = null;
         }
 
         setSort(next);
         sortKeys?.({
-            sortBy: next.map(item => ({
-                field: item.key as IUserSort['field'],
-                order: item.sort,
-            })),
+            sortBy: next
         })
     }
 
@@ -77,7 +67,7 @@ export const UsersTable: React.FC<IUsersTableProps> = (
                             key={col.key}
                             className={styles['table-header']}
                             style={{ width: columnWidths[idx] }}
-                            onClick={() => toggleSort(col.key)}
+                            onClick={col.sortField ? () => toggleSort(col.sortField) : undefined}
                         >
                             {col.label}
                             <div

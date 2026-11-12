@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { IUser } from "@modules/users";
+import type { IUser, IUserSort } from "@modules/users";
 
 export const MIN_COLUMN_WIDTH = 50;
 export const MAX_COLUMN_WIDTH = 150;
@@ -8,6 +8,7 @@ interface IUserColumn {
     key: string;
     label: string;
     widthColumn: number;
+    sortField?: IUserSort['field'];
     render: (user: IUser) => React.ReactNode;
 }
 
@@ -15,36 +16,42 @@ export const USER_COLUMNS: IUserColumn[] = [
     {
         key: 'role',
         label: 'Роль',
+        sortField: 'role',
         widthColumn: 100,
         render: (user) => user.role
     },
     {
-        key: 'name',
+        key: 'firstName',
         label: 'Имя',
+        sortField: 'firstName',
         widthColumn: 100,
         render: (user) => user.firstName
     },
     {
         key: 'lastName',
         label: 'Фамилия',
+        sortField: 'lastName',
         widthColumn: 100,
         render: (user) => user.lastName
     },
     {
         key: 'maidenName',
         label: 'Отчество',
+        sortField: 'maidenName',
         widthColumn: 100,
         render: (user) => user.maidenName
     },
     {
         key: 'age',
         label: 'Возраст',
+        sortField: 'age',
         widthColumn: 100,
         render: (user) => user.age
     },
     {
         key: 'gender',
         label: 'Пол',
+        sortField: 'gender',
         widthColumn: 100,
         render: (user) => user.gender
     },
