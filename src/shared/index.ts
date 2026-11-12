@@ -12,6 +12,9 @@ export { default as UIPagination } from "@/shared/ui/ui-pagination/UIPagination.
 export { default as UIFilterIcon } from "@/shared/ui/ui-icon/UIFilterIcon.tsx";
 export { default as UILeftIcon } from "@/shared/ui/ui-icon/UILeftIcon.tsx";
 export { default as UIRightIcon } from "@/shared/ui/ui-icon/UIRightIcon.tsx";
+export { default as UIUpIcon } from "@/shared/ui/ui-icon/UIUpIcon.tsx";
+export { default as UIDownIcon } from "@/shared/ui/ui-icon/UIDownIcon.tsx";
+export { default as UISortIcon } from "@/shared/ui/ui-icon/UISortIcon.tsx";
 
 /*
 * configs

@@ -11,6 +11,7 @@
   table-layout: fixed;
   text-align: left;
   color: var(--color-text);
+
   &-head {
     position: sticky;
     top: 0;
@@ -51,7 +52,6 @@
   }
 
   &-header {
-    text-align: left;
     padding: 12px 16px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -67,6 +67,12 @@
     user-select: none;
     cursor: pointer;
     transition: color 0.15s ease, background-color 0.15s ease;
+
+    &__label {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
 
     &:hover {
       color: var(--color-text-primary);

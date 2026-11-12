@@ -1,12 +1,13 @@
 import { useState } from "react";
 import styles from './UsersTable.module.scss';
-import { useResizeColumns } from "@/shared";
+import { UIDownIcon, UIUpIcon, UISortIcon, useResizeColumns } from "@/shared";
 import {
     MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
 } from "@/modules/users/components/users-table/config/users-table.config.ts";
 import type {IUser, IUserQuery, IUserSort} from "@modules/users";
+
 
 interface IUsersTableProps {
     data: IUser[];
@@ -50,6 +51,11 @@ export const UsersTable: React.FC<IUsersTableProps> = (
         })
     }
 
+    const getSortIcon = (field: IUserSort['field']) => {
+        if (sort?.field !== field) return <UISortIcon />;
+        return sort.order === 'asc' ? <UIUpIcon /> : <UIDownIcon />;
+    };
+
     if (data.length === 0) {
         return (
             <div className={styles['table-message']}>
@@ -69,7 +75,14 @@ export const UsersTable: React.FC<IUsersTableProps> = (
                             style={{ width: columnWidths[idx] }}
                             onClick={col.sortField ? () => toggleSort(col.sortField) : undefined}
                         >
-                            {col.label}
+                            <div
+                                className={styles['table-header__label']}
+                            >
+                                {col.label}
+
+                                {col.sortField && getSortIcon(col.sortField)}
+                            </div>
+
                             <div
                                 className={styles['resize-handle']}
                                 onMouseDown={handleMouseDown(idx)}
