@@ -3,6 +3,7 @@ import styles from './UIPagination.module.scss';
 import { DEFAULT_PAGES, VARIANTS_PER_PAGE } from "@shared/api/api.config.ts";
 import { getVisiblePages } from "@shared/utils/getVisiblePages.ts";
 import { UIButton, UILeftIcon, UIRightIcon } from "@/shared";
+import { UISelect } from "@shared/ui/ui-select/UISelect.tsx";
 
 interface IPropsPagination {
     totalPages: number;
@@ -92,22 +93,12 @@ const UIPagination: React.FC<IPropsPagination> = ({
               <div
                   className={styles['select-wrapper']}
               >
-                  <select
-                      className={styles['custom-select']}
+                  <UISelect
+                      options={VARIANTS_PER_PAGE}
                       value={limit}
-                      onChange={(e) => onPerPageChange(Number(e.target.value))}
-                  >
-                      {VARIANTS_PER_PAGE.map((item: number) => {
-                          return (
-                              <option
-                                  value={item}
-                                  key={item}
-                              >
-                                  {item}
-                              </option>
-                          )
-                      })}
-                  </select>
+                      onChange={(value: number) => onPerPageChange(value)}
+                      direction={'top'}
+                  />
               </div>
               из {total}
           </div>
