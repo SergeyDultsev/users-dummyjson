@@ -71,7 +71,7 @@ const UIPagination: React.FC<IPropsPagination> = ({
                       {end < totalPages - 1 && <span className={styles['pagination-ellipsis']}>...</span>}
                       <UIButton
                           onClick={() => onPageChange(totalPages)}
-                          text={totalPages - 1}
+                          text={totalPages}
                           buttonSize={'md'}
                           buttonVariant={'secondary'}
                       />
