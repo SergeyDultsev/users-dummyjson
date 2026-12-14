@@ -1,3 +1,5 @@
+import type { FC } from "react";
+
 import styles from './UIInput.module.scss';
 
 type tInputType = 'text' | 'search';
@@ -12,7 +14,7 @@ export interface IInputProps {
     onChange?: (name: string, value: string | number) => void
 }
 
-const UIInput: React.FC<IInputProps> = (
+const UIInput: FC<IInputProps> = (
     {
         placeholder,
         variant,
@@ -30,16 +32,14 @@ const UIInput: React.FC<IInputProps> = (
     ].filter(Boolean).join(' ');
 
     return (
-        <label>
-            <input
-                className={className}
-                type={type}
-                placeholder={placeholder}
-                required={required}
-                value={value}
-                onChange={(e) => onChange && onChange(name || e.target.value, e.target.value)}
-            />
-        </label>
+        <input
+            className={className}
+            type={type}
+            placeholder={placeholder}
+            required={required}
+            value={value}
+            onChange={(e) => onChange && onChange(name || e.target.value, e.target.value)}
+        />
     );
 };
 

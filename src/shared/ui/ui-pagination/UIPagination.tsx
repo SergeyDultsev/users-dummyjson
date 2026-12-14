@@ -39,6 +39,8 @@ const UIPagination: React.FC<IPropsPagination> = ({
                   onClick={onPrev}
                   disabled={currentPage === 1}
                   icon={<UILeftIcon />}
+                  buttonSize={'md'}
+                  buttonVariant={'secondary'}
               />
 
               {start > 1 && (
@@ -46,6 +48,8 @@ const UIPagination: React.FC<IPropsPagination> = ({
                       <UIButton
                           onClick={() => onPageChange(1)}
                           text={1}
+                          buttonSize={'md'}
+                          buttonVariant={'secondary'}
                       />
                       {start > 2 && <span className={styles['pagination-ellipsis']}>...</span>}
                   </>
@@ -57,6 +61,8 @@ const UIPagination: React.FC<IPropsPagination> = ({
                       onClick={() => onPageChange(page)}
                       isActive={currentPage === page}
                       text={page}
+                      buttonSize={'md'}
+                      buttonVariant={'secondary'}
                   />
               ))}
 
@@ -66,6 +72,8 @@ const UIPagination: React.FC<IPropsPagination> = ({
                       <UIButton
                           onClick={() => onPageChange(totalPages)}
                           text={totalPages - 1}
+                          buttonSize={'md'}
+                          buttonVariant={'secondary'}
                       />
                   </>
               )}
@@ -74,6 +82,8 @@ const UIPagination: React.FC<IPropsPagination> = ({
                   onClick={onNext}
                   disabled={currentPage >= totalPages}
                   icon={<UIRightIcon />}
+                  buttonSize={'md'}
+                  buttonVariant={'secondary'}
               />
           </div>
 

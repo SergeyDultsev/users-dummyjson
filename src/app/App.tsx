@@ -1,5 +1,5 @@
 import { type IUser, UserModal, UsersTable, useUsersQuery } from "@modules/users";
-import { UIInput, UILoader, UIPagination, useModal } from "@/shared";
+import { UIButton, UIFilterIcon, UIInput, UILoader, UIPagination, useModal } from "@/shared";
 
 const App = () => {
     const modal = useModal();
@@ -37,12 +37,21 @@ const App = () => {
     return (
         <section className={'container'}>
 
-            <UIInput
-                placeholder={'Поиск'}
-                type={'search'}
-                variant={'search'}
-                onChange={(s) => updateSearch(s)}
-            />
+            <header className={'header'}>
+                <UIInput
+                    placeholder={'Поиск'}
+                    type={'search'}
+                    variant={'search'}
+                    onChange={(s) => updateSearch(s)}
+                />
+
+                <UIButton
+                    icon={<UIFilterIcon />}
+                    text={'Фильтры'}
+                    buttonSize={'lg'}
+                    buttonVariant={'primary'}
+                />
+            </header>
 
             <UsersTable
                 data={data?.users ?? []}
