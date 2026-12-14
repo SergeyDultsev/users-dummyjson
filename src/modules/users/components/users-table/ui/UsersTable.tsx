@@ -69,17 +69,24 @@ export const UsersTable: FC<IUsersTableProps> = (
                     {USER_COLUMNS.map((col, idx) => (
                         <th
                             key={col.key}
-                            className={styles['table-header']}
+                            scope="col"
                             style={{ width: columnWidths[idx] }}
-                            onClick={col.sortField ? () => toggleSort(col.sortField) : undefined}
+                            className={styles['table-header']}
                         >
-                            <div
-                                className={styles['table-header__label']}
-                            >
-                                {col.label}
-
-                                {col.sortField && getSortIcon(col.sortField)}
-                            </div>
+                            {col.sortField ? (
+                                <button
+                                    className={styles['table-header__label']}
+                                    type="button"
+                                    onClick={() => toggleSort(col.sortField)}
+                                    aria-label={`Сортировать по ${col.label}`}
+                                >
+                                    {col.label} {getSortIcon(col.sortField)}
+                                </button>
+                            ) : (
+                                <div className={styles['table-header__label']}>
+                                    {col.label}
+                                </div>
+                             )}
 
                             <div
                                 className={styles['resize-handle']}
