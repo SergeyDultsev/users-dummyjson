@@ -16,13 +16,17 @@ export const useUsersQuery = () => {
     );
 
     const updateQuery = (updQuery: Partial<IUserQuery>) => {
-        setQuery(prevQuery => ({ ...prevQuery, ...updQuery }));
+        setQuery(prevQuery => ({
+            ...prevQuery,
+            ...updQuery,
+        }));
+
         pagination.handlePageChange(1);
-    }
+    };
 
     const updateSearch = useDebounce((search: string) => {
         updateQuery({ search });
-    })
+    });
 
     const totalPages = Math.ceil(
         (data?.total ?? 0) / pagination.perPage
@@ -33,8 +37,9 @@ export const useUsersQuery = () => {
         isLoading,
         error,
         pagination,
+        sortBy: query.sortBy,
         updateQuery,
         updateSearch,
         totalPages,
-    }
-}
+    };
+};

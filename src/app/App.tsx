@@ -9,6 +9,7 @@ const App = () => {
         isLoading,
         error,
         pagination,
+        sortBy,
         updateQuery,
         updateSearch,
         totalPages,
@@ -20,8 +21,9 @@ const App = () => {
 
     if (error) {
         return (
-            <section className={'container'}>
-                Ошибка
+            <section className="container">
+                <p>Не удалось загрузить пользователей.</p>
+                <p>{error.message}</p>
             </section>
         );
     }
@@ -55,13 +57,16 @@ const App = () => {
 
             <UsersTable
                 data={data?.users ?? []}
+                sortBy={sortBy}
+                onSortChange={(sort) => updateQuery({
+                    sortBy: sort,
+                })}
                 showUser={openUserModal}
-                sortKeys={updateQuery}
             />
 
             <UIPagination
                 totalPages={totalPages}
-                total={data?.total || 0}
+                total={data?.total ?? 0}
                 currentPage={pagination.page}
                 limit={pagination.perPage}
                 onPageChange={(page) => pagination.handlePageChange(page)}

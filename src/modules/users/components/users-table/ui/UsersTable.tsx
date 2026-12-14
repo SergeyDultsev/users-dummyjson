@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type FC, useMemo, useState } from "react";
 import styles from './UsersTable.module.scss';
 import { UIDownIcon, UIUpIcon, UISortIcon, useResizeColumns } from "@/shared";
 import {
@@ -6,27 +6,28 @@ import {
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
 } from "@/modules/users/components/users-table/config/users-table.config.ts";
-import type {IUser, IUserQuery, IUserSort} from "@modules/users";
+import type { IUser, IUserSort } from "@modules/users";
 
 
 interface IUsersTableProps {
     data: IUser[];
+    sortBy: IUserSort | null;
+    onSortChange: (sort: IUserSort | null) => void;
     showUser?: (user: IUser) => void;
-    sortKeys?: (query: Partial<IUserQuery>) => void;
 }
 
-export const UsersTable: React.FC<IUsersTableProps> = (
+export const UsersTable: FC<IUsersTableProps> = (
     {
         data,
+        sortBy,
+        onSortChange,
         showUser,
-        sortKeys,
     }) =>
 {
-    const [sort, setSort] = useState<IUserSort | null>(null);
-
-    const columns: number[] = USER_COLUMNS.map((column) => {
-        return column.widthColumn;
-    })
+    const columns= useMemo(
+        () => USER_COLUMNS.map(column => column.widthColumn),
+        []
+    );
 
     const { columnWidths, handleMouseDown } = useResizeColumns(
         columns,
@@ -37,23 +38,20 @@ export const UsersTable: React.FC<IUsersTableProps> = (
     const toggleSort = (key: IUserSort['field']) => {
         let next: IUserSort | null;
 
-        if (sort?.field !== key) {
+        if (sortBy?.field !== key) {
             next = { field: key, order: 'desc' };
-        } else if (sort?.order === 'desc') {
+        } else if (sortBy?.order === 'desc') {
             next = { field: key, order: 'asc' };
         } else {
             next = null;
         }
 
-        setSort(next);
-        sortKeys?.({
-            sortBy: next
-        })
+        onSortChange(next);
     }
 
     const getSortIcon = (field: IUserSort['field']) => {
-        if (sort?.field !== field) return <UISortIcon />;
-        return sort.order === 'asc' ? <UIUpIcon /> : <UIDownIcon />;
+        if (sortBy?.field !== field) return <UISortIcon />;
+        return sortBy.order === 'asc' ? <UIUpIcon /> : <UIDownIcon />;
     };
 
     if (data.length === 0) {
