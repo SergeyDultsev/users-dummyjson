@@ -21,12 +21,12 @@
 ## Как запустить
 ```bash
 # Клонирование
-git clone https://github.com/SergeyDultsev/infotecs-test-2026
+git clone https://github.com/SergeyDultsev/users-dummyjson
 ```
 
 ```bash
 # Создать .env
-copy .env.example .env
+copy .env-example .env
 ```
 
 ```bash

@@ -1,4 +1,4 @@
-import { type FC, useMemo, useState } from "react";
+import { type FC, useMemo } from "react";
 import styles from './UsersTable.module.scss';
 import { UIDownIcon, UIUpIcon, UISortIcon, useResizeColumns } from "@/shared";
 import {
@@ -77,7 +77,7 @@ export const UsersTable: FC<IUsersTableProps> = (
                                 <button
                                     className={styles['table-header__label']}
                                     type="button"
-                                    onClick={() => toggleSort(col.sortField)}
+                                    onClick={() => col.sortField && toggleSort(col.sortField)}
                                     aria-label={`Сортировать по ${col.label}`}
                                 >
                                     {col.label} {getSortIcon(col.sortField)}

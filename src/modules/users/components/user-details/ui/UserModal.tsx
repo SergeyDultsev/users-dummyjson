@@ -1,12 +1,13 @@
+import { type FC, useState } from "react";
+
 import styles from './UserModal.module.scss';
 import type { IUser } from "@modules/users";
-import { useState } from "react";
 import {
     transformUserSections,
     type tSectionKey
 } from "@modules/users/components/user-details/utils/transformUserSections.ts";
 
-export const UserModal: React.FC<{ user: IUser }> = ({ user }) => {
+export const UserModal: FC<{ user: IUser }> = ({ user }) => {
     const userSections = transformUserSections(user);
 
     const [hiddenSections, setHiddenSections] = useState<tSectionKey[]>([]);

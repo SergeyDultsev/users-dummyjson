@@ -75,10 +75,21 @@ export interface IUsersResponse {
     limit: number;
 }
 
+type tSortField =
+    | 'role'
+    | 'firstName'
+    | 'lastName'
+    | 'maidenName'
+    | 'email'
+    | 'phone'
+    | 'gender'
+    | 'age'
+    | 'height'
+    | 'weight';
 type tSortOrder = 'asc' | 'desc';
 
 export interface IUserSort {
-    field: 'role' | 'firstName' | 'lastName' | 'maidenName' | 'gender' | 'age' | 'height' | 'weight';
+    field: tSortField;
     order: tSortOrder;
 }
 

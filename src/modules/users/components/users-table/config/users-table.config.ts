@@ -42,6 +42,20 @@ export const USER_COLUMNS: IUserColumn[] = [
         render: (user) => user.maidenName
     },
     {
+        key: 'email',
+        label: 'Почта',
+        sortField: 'email',
+        widthColumn: 100,
+        render: (user) => user.email
+    },
+    {
+        key: 'phone',
+        label: 'Номер телефона',
+        sortField: 'phone',
+        widthColumn: 100,
+        render: (user) => user.phone
+    },
+    {
         key: 'age',
         label: 'Возраст',
         sortField: 'age',
@@ -54,12 +68,6 @@ export const USER_COLUMNS: IUserColumn[] = [
         sortField: 'gender',
         widthColumn: 100,
         render: (user) => user.gender
-    },
-    {
-        key: 'phone',
-        label: 'Номер телефона',
-        widthColumn: 100,
-        render: (user) => user.phone
     },
     {
         key: 'country',
