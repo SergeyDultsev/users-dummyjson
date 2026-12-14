@@ -22,8 +22,16 @@ const App = () => {
     if (error) {
         return (
             <section className="container">
-                <p>Не удалось загрузить пользователей.</p>
-                <p>{error.message}</p>
+                <div className="error-block">
+                    <h3 className="error-block__title">Не удалось загрузить пользователей.</h3>
+                    <p className="error-block__decription">{error.message}</p>
+                    <UIButton
+                        onClick={() => location.reload()}
+                        text={'Повторить попытку'}
+                        buttonSize={'md'}
+                        buttonVariant={'primary'}
+                    />
+                </div>
             </section>
         );
     }

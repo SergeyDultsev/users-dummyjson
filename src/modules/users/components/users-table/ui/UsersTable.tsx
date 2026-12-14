@@ -54,14 +54,6 @@ export const UsersTable: FC<IUsersTableProps> = (
         return sortBy.order === 'asc' ? <UIUpIcon /> : <UIDownIcon />;
     };
 
-    if (data.length === 0) {
-        return (
-            <div className={styles['table-message']}>
-                Пусто
-            </div>
-        );
-    }
-
     return (
         <table className={styles['table']}>
             <thead className={styles['table-head']}>

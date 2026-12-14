@@ -82,8 +82,6 @@
     &:hover:not(:disabled) { filter: brightness(.93); }
   }
 
-  // ---------- Состояние «активна» ----------
-  // Не завязано на конкретный variant — подсвечиваем по-разному.
   &.is-active {
     &.button--secondary {
       background: var(--color-primary-soft);
@@ -91,8 +89,6 @@
       border-color: var(--color-primary);
     }
 
-    // для solid-вариантов (primary/success/warning/danger)
-    // активное состояние = усиленная тень, чтобы визуально отличать
     &.button--primary,
     &.button--success,
     &.button--warning,
