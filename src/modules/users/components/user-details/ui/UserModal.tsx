@@ -54,7 +54,7 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
                                 <section
                                     className={
                                         isHidden
-                                            ? styles['user-modal__info-body__active']
+                                            ? `${styles['user-modal__info-body']} ${styles['user-modal__info-body--active']}`
                                             : styles['user-modal__info-body']
                                     }
                                 >

@@ -1,27 +1,26 @@
-import { type FC, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './UISelect.module.scss';
 
-interface IOption {
-    value: number;
-    label: number | string;
+export interface ISelectOption<T> {
+    value: T;
+    label: string;
 }
 
-interface IProps {
-    options: IOption[];
-    value: number;
+interface ISelectProps<T extends string | number | null> {
+    options: ISelectOption<T>[];
+    value: T;
     onChange: (value: number) => void;
     direction: 'top' | 'bottom';
     className?: string;
 }
 
-export const UISelect: FC<IProps> = (
-    {
+export const UISelect = <T extends string | number | null>({
         options,
         value,
         onChange,
         direction,
         className
-    }) => {
+    }: ISelectProps<T>) => {
     const [isOpen, setIsOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(() =>
         Math.max(0, options.findIndex((o) => o.value === value))

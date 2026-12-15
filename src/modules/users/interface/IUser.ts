@@ -93,8 +93,17 @@ export interface IUserSort {
     order: tSortOrder;
 }
 
+export type TGender = 'man' | 'woman';
+export type TRole = 'user' | 'moderator' | 'admin';
+
+export interface IUserFilters {
+    gender: TGender | null;
+    role: TRole | null;
+}
+
+
 export interface IUserQuery {
     search: string;
     sortBy: IUserSort | null;
-    filter: string | null;
+    filterKey: IUserFilters | null;
 }

@@ -1,10 +1,11 @@
-import type { IUserSort, IUsersResponse } from "@modules/users/interface/IUser.ts";
+import type { IUserSort, tUserFilterKey, IUsersResponse } from "@modules/users/interface/IUser.ts";
 
 export const fetchUsers = async (
     limit: number,
     skip: number,
     search: string,
     sortBy: IUserSort,
+    filterKey: tUserFilterKey,
 ): Promise<IUsersResponse> => {
     const apiUrl = import.meta.env.VITE_API_URL;
     const params = new URLSearchParams();

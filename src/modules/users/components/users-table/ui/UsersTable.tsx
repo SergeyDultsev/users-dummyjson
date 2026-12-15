@@ -1,6 +1,7 @@
 import { type FC, useMemo } from "react";
-import styles from './UsersTable.module.scss';
-import { UIDownIcon, UIUpIcon, UISortIcon, useResizeColumns } from "@/shared";
+
+import { UIDownIcon, UIUpIcon, UISortIcon } from "@/shared";
+import { useResizeColumns } from "@modules/users/components/users-table/hooks/useResizeColumns.ts";
 import {
     MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
@@ -8,6 +9,7 @@ import {
 } from "@/modules/users/components/users-table/config/users-table.config.ts";
 import type { IUser, IUserSort } from "@modules/users";
 
+import styles from './UsersTable.module.scss';
 
 interface IUsersTableProps {
     data: IUser[];

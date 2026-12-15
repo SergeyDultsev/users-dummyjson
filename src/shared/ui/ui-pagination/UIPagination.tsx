@@ -90,16 +90,12 @@ const UIPagination: React.FC<IPropsPagination> = ({
 
           <div className={styles['pagination-bar__right']}>
               Показать
-              <div
-                  className={styles['select-wrapper']}
-              >
-                  <UISelect
-                      options={VARIANTS_PER_PAGE}
-                      value={limit}
-                      onChange={(value: number) => onPerPageChange(value)}
-                      direction={'top'}
-                  />
-              </div>
+              <UISelect
+                  options={VARIANTS_PER_PAGE}
+                  value={limit}
+                  onChange={(value: number) => onPerPageChange(value)}
+                  direction={'top'}
+              />
               из {total}
           </div>
       </section>

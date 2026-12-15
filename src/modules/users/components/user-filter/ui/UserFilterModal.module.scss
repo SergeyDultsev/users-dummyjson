@@ -1,0 +1,54 @@
+.user-filter-modal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border-radius: 20px 0 0 20px;
+  padding: 20px;
+  animation: slideUp 0.3s ease;
+  width: 100%;
+  max-width: 500px;
+  overflow-y: auto;
+
+  &__title {
+    font-size: var(--font-size-xl);
+    padding-bottom: 20px;
+  }
+
+  &__variant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__variant-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__variant-title {
+    font-size: var(--font-size-md);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+    padding-top: 20px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

@@ -1,5 +1,6 @@
 import { type IUser, UserModal, UsersTable, useUsersQuery } from "@modules/users";
 import { UIButton, UIFilterIcon, UIInput, UILoader, UIPagination, useModal } from "@/shared";
+import {UserFilterModal} from "@modules/users/components/user-filter/ui/UserFilterModal.tsx";
 
 const App = () => {
     const modal = useModal();
@@ -18,6 +19,10 @@ const App = () => {
     const openUserModal = (user: IUser) => {
         modal?.openModal(<UserModal user={user} />);
     };
+
+    const openUserFilterModal = () => {
+        modal?.openModal(<UserFilterModal />);
+    }
 
     if (error) {
         return (
@@ -60,6 +65,7 @@ const App = () => {
                     text={'Фильтры'}
                     buttonSize={'lg'}
                     buttonVariant={'primary'}
+                    onClick={openUserFilterModal}
                 />
             </header>
 
