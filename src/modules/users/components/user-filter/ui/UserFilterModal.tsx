@@ -1,13 +1,14 @@
-import {type FC, useState} from "react";
+import { type FC, useState } from "react";
 
-import styles from "./UserFilterModal.module.scss";
+import type { IUserFilters } from "@modules/users/interface/IUser.ts";
 import { UIButton } from "@/shared";
 import { UISelect } from "@shared/ui/ui-select/UISelect.tsx";
 import {
     GENDER_FILTER_VARIANT,
     ROLE_FILTER_VARIANT
 } from "@modules/users/components/user-filter/config/user-filter.config.ts";
-import type { IUserFilters } from "@modules/users/interface/IUser.ts";
+
+import styles from "./UserFilterModal.module.scss";
 
 interface UserFilterModalProps {
     filters: IUserFilters;
@@ -19,6 +20,8 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
     const [draftFilter, setDraftFilter] = useState<IUserFilters>(filters);
 
     const updFilter = (key: keyof IUserFilters, value: string | number) => {
+        if (value === null) return handleReset();
+
         const stringValue = String(value);
 
         setDraftFilter((prev) => ({
