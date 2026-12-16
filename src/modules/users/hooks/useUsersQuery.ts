@@ -3,6 +3,7 @@ import { useState } from "react";
 import { DEFAULT_USERS_QUERY } from "@modules/users";
 import { useAllUsers } from "@modules/users";
 import type { IUserQuery } from "@modules/users";
+import type { IUserFilters } from "@modules/users/interface/IUser.ts";
 
 export const useUsersQuery = () => {
     const pagination = usePagination();
@@ -12,7 +13,8 @@ export const useUsersQuery = () => {
         pagination.perPage,
         (pagination.page - 1) * pagination.perPage,
         query.search,
-        query.sortBy
+        query.sortBy,
+        query.filters,
     );
 
     const updateQuery = (updQuery: Partial<IUserQuery>) => {
@@ -28,6 +30,34 @@ export const useUsersQuery = () => {
         updateQuery({ search });
     });
 
+    const updateFilter = <K extends keyof IUserFilters>(
+        key: K,
+        value: IUserFilters[K]
+    ) => {
+        setQuery(prev => ({
+            ...prev,
+            filters: {
+                ...prev.filters,
+                gender: key === 'gender' ? (value as IUserFilters['gender']) : '',
+                role: key === 'role' ? (value as IUserFilters['role']) : '',
+            },
+        }));
+
+        pagination.handlePageChange(1);
+    };
+
+    const resetFilters = () => {
+        setQuery(prev => ({
+            ...prev.filters,
+            filters: {
+                gender: '',
+                role: '',
+            },
+        }));
+
+        pagination.handlePageChange(1);
+    };
+
     const totalPages = Math.ceil(
         (data?.total ?? 0) / pagination.perPage
     );
@@ -38,8 +68,11 @@ export const useUsersQuery = () => {
         error,
         pagination,
         sortBy: query.sortBy,
+        filters: query.filters,
         updateQuery,
         updateSearch,
+        updateFilter,
+        resetFilters,
         totalPages,
     };
 };

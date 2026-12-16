@@ -1,6 +1,6 @@
 import { type IUser, UserModal, UsersTable, useUsersQuery } from "@modules/users";
 import { UIButton, UIFilterIcon, UIInput, UILoader, UIPagination, useModal } from "@/shared";
-import {UserFilterModal} from "@modules/users/components/user-filter/ui/UserFilterModal.tsx";
+import { UserFilterModal } from "@modules/users/components/user-filter/ui/UserFilterModal.tsx";
 
 const App = () => {
     const modal = useModal();
@@ -11,8 +11,11 @@ const App = () => {
         error,
         pagination,
         sortBy,
+        filters,
         updateQuery,
         updateSearch,
+        updateFilter,
+        resetFilters,
         totalPages,
     } = useUsersQuery();
 
@@ -21,7 +24,11 @@ const App = () => {
     };
 
     const openUserFilterModal = () => {
-        modal?.openModal(<UserFilterModal />);
+        modal?.openModal(<UserFilterModal
+            filters={filters}
+            setFilter={updateFilter}
+            resetFilters={resetFilters}
+        />);
     }
 
     if (error) {

@@ -1,4 +1,4 @@
-import { type FC } from "react";
+import {type FC, useState} from "react";
 
 import styles from "./UserFilterModal.module.scss";
 import { UIButton } from "@/shared";
@@ -7,8 +7,37 @@ import {
     GENDER_FILTER_VARIANT,
     ROLE_FILTER_VARIANT
 } from "@modules/users/components/user-filter/config/user-filter.config.ts";
+import type { IUserFilters } from "@modules/users/interface/IUser.ts";
 
-export const UserFilterModal: FC = () => {
+interface UserFilterModalProps {
+    filters: IUserFilters;
+    setFilter: (key: keyof IUserFilters, value: string) => void;
+    resetFilters: () => void;
+}
+
+export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, resetFilters }) => {
+    const [draftFilter, setDraftFilter] = useState<IUserFilters>(filters);
+
+    const updFilter = (key: keyof IUserFilters, value: string | number) => {
+        const stringValue = String(value);
+
+        setDraftFilter((prev) => ({
+            ...prev,
+            gender: key === "gender" ? stringValue : "",
+            role: key === "role" ? stringValue : "",
+        }))
+
+        setFilter(key, String(value))
+    }
+
+    const handleReset = () => {
+        setDraftFilter({
+            gender: "",
+            role: "",
+        });
+
+        resetFilters();
+    };
 
     return (
         <section
@@ -24,8 +53,8 @@ export const UserFilterModal: FC = () => {
                     <p className={styles['user-filter-modal__variant-title']}>Пол</p>
                     <UISelect
                         options={GENDER_FILTER_VARIANT}
-                        value={1}
-                        onChange={(value: number | string) => console.log(value)}
+                        value={draftFilter.gender}
+                        onChange={(value) => updFilter("gender", value)}
                         direction={'bottom'}
                     />
                 </div>
@@ -33,8 +62,8 @@ export const UserFilterModal: FC = () => {
                     <p className={styles['user-filter-modal__variant-title']}>Роль</p>
                     <UISelect
                         options={ROLE_FILTER_VARIANT}
-                        value={1}
-                        onChange={(value:  number | string) => console.log(value)}
+                        value={draftFilter.role}
+                        onChange={(value) => updFilter("role", value)}
                         direction={'bottom'}
                     />
                 </div>
@@ -42,14 +71,10 @@ export const UserFilterModal: FC = () => {
 
             <div className={styles['user-filter-modal__footer']}>
                 <UIButton
-                    text={'Применить'}
-                    buttonVariant={'primary'}
-                    buttonSize={'md'}
-                />
-                <UIButton
+                    onClick={handleReset}
                     text={'Сбросить'}
                     buttonVariant={'secondary'}
-                    buttonSize={'md'}
+                    buttonSize={'lg'}
                 />
             </div>
         </section>

@@ -1,11 +1,11 @@
-import type { IUserSort, tUserFilterKey, IUsersResponse } from "@modules/users/interface/IUser.ts";
+import type { IUserSort, IUserFilters, IUsersResponse } from "@modules/users/interface/IUser.ts";
 
 export const fetchUsers = async (
     limit: number,
     skip: number,
     search: string,
     sortBy: IUserSort,
-    filterKey: tUserFilterKey,
+    filters: IUserFilters,
 ): Promise<IUsersResponse> => {
     const apiUrl = import.meta.env.VITE_API_URL;
     const params = new URLSearchParams();
@@ -17,10 +17,26 @@ export const fetchUsers = async (
         params.set('order', String(sortBy.order));
     }
 
-    const hasSearch =  search.trim().length > 0;
-    if (hasSearch) params.set('q', search.trim());
+    const activeFilter =  Object.entries(filters).find(
+        ([, value]) => value !== '' && value !== null
+    );
 
-    const endpoint = hasSearch ? 'users/search' : 'users';
+    let endpoint = 'users';
+
+    const hasSearch= search.trim().length > 0;
+
+    if (hasSearch) {
+        endpoint = 'users/search';
+        params.set('q', search.trim());
+    }
+
+    if (activeFilter) {
+        endpoint = 'users/filter';
+
+        params.set('key', activeFilter[0]);
+        params.set('value', activeFilter[1]);
+    }
+
     const url = `${apiUrl}${endpoint}?${params.toString()}`;
 
     const response= await fetch(url, {

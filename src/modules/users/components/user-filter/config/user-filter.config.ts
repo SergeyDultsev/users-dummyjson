@@ -1,4 +1,4 @@
-import type { ISelectOption } from '@shared/ui/ui-select/interface';
+import type { ISelectOption } from "@shared/ui/ui-select/UISelect.tsx";
 import type { TGender, TRole } from '@modules/users/interface/IUser';
 
 export const GENDER_FILTER_VARIANT: ISelectOption<TGender | null>[] = [
@@ -7,11 +7,11 @@ export const GENDER_FILTER_VARIANT: ISelectOption<TGender | null>[] = [
         label: 'Все',
     },
     {
-        value: 'man',
+        value: 'male',
         label: 'Мужчина',
     },
     {
-        value: 'woman',
+        value: 'female',
         label: 'Женщина',
     },
 ];

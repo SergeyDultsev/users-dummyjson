@@ -1,20 +1,22 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import type {IUserSort, IUsersResponse} from "@modules/users/interface/IUser.ts";
+import type {IUserFilters, IUserSort, IUsersResponse} from "@modules/users/interface/IUser.ts";
 import { fetchUsers } from "@/modules/users/api/users.api.ts";
 
 export const useAllUsers = (
     limit: number,
     skip: number,
     search: string = '',
-    sortBy: IUserSort
+    sortBy: IUserSort,
+    filters: IUserFilters,
 ) => {
     return useQuery<IUsersResponse>({
-        queryKey: ['users', { limit, skip, search, sortBy }],
+        queryKey: ['users', { limit, skip, search, sortBy, filters }],
         queryFn: () => fetchUsers(
             limit,
             skip,
             search,
-            sortBy
+            sortBy,
+            filters
         ),
         placeholderData: keepPreviousData,
     });
