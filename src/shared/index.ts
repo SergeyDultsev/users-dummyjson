@@ -27,7 +27,6 @@ export { VARIANTS_PER_PAGE } from '@/shared/api/api.config.ts';
 /*
 * hooks
 */
-export { useModal } from "@shared/hooks/useModal";
 export { usePagination } from "@shared/hooks/usePagination";
 export { useDebounce } from "@shared/hooks/useDebounce";
 

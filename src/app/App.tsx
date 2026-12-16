@@ -1,9 +1,10 @@
 import { type IUser, UserModal, UsersTable, useUsersQuery } from "@modules/users";
-import { UIButton, UIFilterIcon, UIInput, UILoader, UIPagination, useModal } from "@/shared";
+import { UIButton, UIFilterIcon, UIInput, UILoader, UIPagination } from "@/shared";
 import { UserFilterModal } from "@modules/users/components/user-filter/ui/UserFilterModal.tsx";
+import { useModal } from "@app/providers/Modal/useModal.ts";
 
 const App = () => {
-    const modal = useModal();
+    const { openModal } = useModal();
 
     const {
         data,
@@ -20,11 +21,11 @@ const App = () => {
     } = useUsersQuery();
 
     const openUserModal = (user: IUser) => {
-        modal?.openModal(<UserModal user={user} />);
+        openModal(<UserModal user={user} />);
     };
 
     const openUserFilterModal = () => {
-        modal?.openModal(<UserFilterModal
+        openModal(<UserFilterModal
             filters={filters}
             setFilter={updateFilter}
             resetFilters={resetFilters}

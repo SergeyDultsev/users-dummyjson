@@ -103,6 +103,6 @@ export interface IUserFilters {
 
 export interface IUserQuery {
     search: string;
-    sortBy: IUserSort | null;
+    sortBy: IUserSort;
     filters: IUserFilters;
 }

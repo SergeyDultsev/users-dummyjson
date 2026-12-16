@@ -3,7 +3,6 @@ import { type FC, useMemo } from "react";
 import { UIDownIcon, UIUpIcon, UISortIcon } from "@/shared";
 import { useResizeColumns } from "@modules/users/components/users-table/hooks/useResizeColumns.ts";
 import {
-    MAX_COLUMN_WIDTH,
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
 } from "@/modules/users/components/users-table/config/users-table.config.ts";
@@ -33,7 +32,6 @@ export const UsersTable: FC<IUsersTableProps> = (
 
     const { columnWidths, handleMouseDown } = useResizeColumns(
         columns,
-        MAX_COLUMN_WIDTH,
         MIN_COLUMN_WIDTH
     );
 

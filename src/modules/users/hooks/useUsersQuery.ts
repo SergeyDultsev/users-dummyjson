@@ -38,8 +38,8 @@ export const useUsersQuery = () => {
             ...prev,
             filters: {
                 ...prev.filters,
-                gender: key === 'gender' ? (value as IUserFilters['gender']) : '',
-                role: key === 'role' ? (value as IUserFilters['role']) : '',
+                gender: key === 'gender' ? (value as IUserFilters['gender']) : null,
+                role: key === 'role' ? (value as IUserFilters['role']) : null,
             },
         }));
 
@@ -48,10 +48,10 @@ export const useUsersQuery = () => {
 
     const resetFilters = () => {
         setQuery(prev => ({
-            ...prev.filters,
+            ...prev,
             filters: {
-                gender: '',
-                role: '',
+                gender: null,
+                role: null,
             },
         }));
 

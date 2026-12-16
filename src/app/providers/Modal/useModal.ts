@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { ModalContext } from "@app/providers/ModalProvider.tsx";
+import { ModalContext } from "./ModalContext";
 
 export const useModal = () => {
     const context = useContext(ModalContext);
-    if (!context) return null;
+    if (!context) throw new Error("useModal error");
     return context;
 };

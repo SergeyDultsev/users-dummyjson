@@ -2,7 +2,6 @@ import * as React from "react";
 import type { IUser, IUserSort } from "@modules/users";
 
 export const MIN_COLUMN_WIDTH = 50;
-export const MAX_COLUMN_WIDTH = 150;
 
 interface IUserColumn {
     key: string;

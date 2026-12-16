@@ -9,7 +9,6 @@ interface IResizeColumns {
 
 export const useResizeColumns = (
     DEFAULT_WIDTHS_COLUMNS: number[],
-    MAX_COLUMN_WIDTH: number,
     MIN_COLUMN_WIDTH: number,
 ): IResizeColumns => {
     const [columnWidths, setColumnWidths] = useState(DEFAULT_WIDTHS_COLUMNS);
@@ -23,7 +22,6 @@ export const useResizeColumns = (
 
             const handleMouseMove = (event: MouseEvent) => {
                 const newWidth = Math.min(
-                    MAX_COLUMN_WIDTH,
                     Math.max(MIN_COLUMN_WIDTH, width + (event.clientX - x))
                 );
 

@@ -1,5 +1,8 @@
+@use '@/app/styles/abstracts/tokens' as *;
+
 .table {
   width: 100%;
+  max-width: $container-max-width;
   margin: 20px auto;
   border-radius: 12px;
   border: 1px solid var(--color-border);

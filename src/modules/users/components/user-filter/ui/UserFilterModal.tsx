@@ -26,8 +26,8 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
 
         setDraftFilter((prev) => ({
             ...prev,
-            gender: key === "gender" ? stringValue : "",
-            role: key === "role" ? stringValue : "",
+            gender: key === "gender" ? stringValue : null,
+            role: key === "role" ? stringValue : null,
         }))
 
         setFilter(key, String(value))
@@ -35,8 +35,8 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
 
     const handleReset = () => {
         setDraftFilter({
-            gender: "",
-            role: "",
+            gender: null,
+            role: null,
         });
 
         resetFilters();
