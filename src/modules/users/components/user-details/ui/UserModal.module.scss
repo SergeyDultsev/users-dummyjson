@@ -57,6 +57,9 @@
     border-bottom: 1px solid var(--color-border);
 
     button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       width: 100%;
       text-align: left;
       cursor: pointer;

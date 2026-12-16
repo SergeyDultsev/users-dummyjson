@@ -6,6 +6,7 @@ import {
     transformUserSections,
     type tSectionKey
 } from "@modules/users/components/user-details/utils/transformUserSections.ts";
+import {UIDownIcon, UIUpIcon} from "@/shared";
 
 export const UserModal: FC<{ user: IUser }> = ({ user }) => {
     const userSections = transformUserSections(user);
@@ -17,6 +18,10 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
             prev.includes(key) ? prev.filter(item => item !== key) : [...prev, key]
         );
     };
+
+    const getIsHiddenIcon = (value: boolean) => {
+        return value ? <UIDownIcon /> : <UIUpIcon />;
+    }
 
     return (
         <section
@@ -46,7 +51,7 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
                                         onClick={() => toggleSectionHide(section.key)}
                                         aria-expanded={!isHidden}
                                     >
-                                        {section.title}
+                                        {section.title} {(getIsHiddenIcon(isHidden))}
                                     </button>
                                 </h3>
 
