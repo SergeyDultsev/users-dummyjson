@@ -1,4 +1,4 @@
-import { useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useState, type MouseEvent as ReactMouseEvent, useRef, useEffect } from "react";
 
 type tColumnIndex = number;
 
@@ -11,35 +11,49 @@ export const useResizeColumns = (
     DEFAULT_WIDTHS_COLUMNS: number[],
     MIN_COLUMN_WIDTH: number,
 ): IResizeColumns => {
-    const [columnWidths, setColumnWidths] = useState(DEFAULT_WIDTHS_COLUMNS);
+    const [columnWidths, setColumnWidths] = useState<number[]>(
+        () => [...DEFAULT_WIDTHS_COLUMNS]
+    );
+
+    const widthsRef = useRef(columnWidths);
+    useEffect(() => {
+        widthsRef.current = columnWidths;
+    }, [columnWidths]);
 
     const handleMouseDown =
-        (columnIndex: tColumnIndex) =>
-        (event: ReactMouseEvent<HTMLElement>): void => {
-            event.preventDefault();
-            const x = event.clientX;
-            const width = columnWidths[columnIndex];
+        (columnIndex: number) =>
+            (event: ReactMouseEvent<HTMLElement>): void => {
+                event.preventDefault();
+                event.stopPropagation();
 
-            const handleMouseMove = (event: MouseEvent) => {
-                const newWidth = Math.min(
-                    Math.max(MIN_COLUMN_WIDTH, width + (event.clientX - x))
-                );
+                const startX = event.clientX;
+                const startWidth = widthsRef.current[columnIndex];
 
-                setColumnWidths((prevWidths) => {
-                    const newWidths = [...prevWidths];
-                    newWidths[columnIndex] = newWidth;
-                    return newWidths;
-                });
+                document.body.style.userSelect = 'none';
+                document.body.style.cursor = 'col-resize';
+
+                const handleMouseMove = (moveEvent: MouseEvent): void => {
+                    const delta = moveEvent.clientX - startX;
+                    const newWidth = Math.max(MIN_COLUMN_WIDTH, startWidth + delta);
+
+                    setColumnWidths((prevWidths) => {
+                        if (prevWidths[columnIndex] === newWidth) return prevWidths;
+                        const newWidths = [...prevWidths];
+                        newWidths[columnIndex] = newWidth;
+                        return newWidths;
+                    });
+                };
+
+                const handleMouseUp = (): void => {
+                    document.removeEventListener('mousemove', handleMouseMove);
+                    document.removeEventListener('mouseup', handleMouseUp);
+                    document.body.style.userSelect = '';
+                    document.body.style.cursor = '';
+                };
+
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', handleMouseUp);
             };
-
-            const handleMouseUp = () => {
-                document.removeEventListener('mousemove', handleMouseMove);
-                document.removeEventListener('mouseup', handleMouseUp);
-            };
-
-            document.addEventListener('mousemove', handleMouseMove);
-            document.addEventListener('mouseup', handleMouseUp);
-    };
 
     return {
         columnWidths,

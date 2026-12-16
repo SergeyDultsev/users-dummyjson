@@ -25,13 +25,13 @@ export const UsersTable: FC<IUsersTableProps> = (
         showUser,
     }) =>
 {
-    const columns= useMemo(
+    const initialWidths = useMemo(
         () => USER_COLUMNS.map(column => column.widthColumn),
         []
     );
 
     const { columnWidths, handleMouseDown } = useResizeColumns(
-        columns,
+        initialWidths,
         MIN_COLUMN_WIDTH
     );
 
@@ -47,7 +47,7 @@ export const UsersTable: FC<IUsersTableProps> = (
         }
 
         onSortChange(next);
-    }
+    };
 
     const getSortIcon = (field: IUserSort['field']) => {
         if (sortBy?.field !== field) return <UISortIcon />;
@@ -55,14 +55,27 @@ export const UsersTable: FC<IUsersTableProps> = (
     };
 
     return (
-        <table className={styles['table']}>
-            <thead className={styles['table-head']}>
+        <div className={styles['table-wrapper']}>
+            <table className={styles['table']}>
+
+                <colgroup>
+                    {USER_COLUMNS.map((col, idx) => (
+                        <col
+                            key={col.key}
+                            style={{
+                                width: columnWidths[idx],
+                                minWidth: MIN_COLUMN_WIDTH,
+                            }}
+                        />
+                    ))}
+                </colgroup>
+
+                <thead className={styles['table-head']}>
                 <tr>
                     {USER_COLUMNS.map((col, idx) => (
                         <th
                             key={col.key}
                             scope="col"
-                            style={{ width: columnWidths[idx] }}
                             className={styles['table-header']}
                         >
                             {col.sortField ? (
@@ -78,7 +91,7 @@ export const UsersTable: FC<IUsersTableProps> = (
                                 <div className={styles['table-header__label']}>
                                     {col.label}
                                 </div>
-                             )}
+                            )}
 
                             <div
                                 className={styles['resize-handle']}
@@ -87,27 +100,28 @@ export const UsersTable: FC<IUsersTableProps> = (
                         </th>
                     ))}
                 </tr>
-            </thead>
-            <tbody className={styles['table-body']}>
+                </thead>
+
+                <tbody className={styles['table-body']}>
                 {data.map((user) => (
                     <tr
                         key={user.id}
                         className={styles['table-row']}
                         onClick={() => showUser?.(user)}
                     >
-                        {USER_COLUMNS.map((col, index) => (
+                        {USER_COLUMNS.map((col) => (
                             <td
                                 key={col.key}
                                 className={styles['table-cell']}
-                                style={{ width: columnWidths[index] }}
                             >
                                 {col.render(user)}
                             </td>
                         ))}
                     </tr>
                 ))}
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     );
 };
 

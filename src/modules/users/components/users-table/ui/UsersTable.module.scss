@@ -1,14 +1,17 @@
 @use '@/app/styles/abstracts/tokens' as *;
 
-.table {
+.table-wrapper {
   width: 100%;
-  max-width: $container-max-width;
   margin: 20px auto;
+  overflow-x: auto;
   border-radius: 12px;
   border: 1px solid var(--color-border);
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
-  overflow: clip;
-  position: relative;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -42,12 +45,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
     border-radius: 12px;
     border: 1px solid var(--color-border);
-    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04),
-    0 1px 3px rgba(16, 24, 40, 0.06);
-
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
     width: 100%;
     margin: 20px auto;
     padding: 16px;
@@ -68,7 +68,6 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     user-select: none;
-    cursor: pointer;
     transition: color 0.15s ease, background-color 0.15s ease;
 
     &__label {
