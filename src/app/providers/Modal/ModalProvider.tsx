@@ -1,4 +1,6 @@
 import {
+    type FC,
+    type ReactNode,
     useCallback,
     useMemo,
     useState,
@@ -6,13 +8,13 @@ import {
 import { ModalContext, type tModalContext } from "./ModalContext";
 
 type tModalProviderProps = {
-    children: React.ReactNode;
+    children: ReactNode;
 };
 
-export const ModalProvider: React.FC<tModalProviderProps> = ({ children }) => {
-    const [isOpen, setOpen] = useState<React.ReactNode | null>(null);
+export const ModalProvider: FC<tModalProviderProps> = ({ children }) => {
+    const [isOpen, setOpen] = useState<ReactNode | null>(null);
 
-    const openModal = useCallback((modal: React.ReactNode) => {
+    const openModal = useCallback((modal: ReactNode) => {
         document.body.classList.add('no-scroll');
         setOpen(modal);
     }, []);

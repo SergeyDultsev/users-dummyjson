@@ -1,6 +1,6 @@
 import { type FC, useMemo } from "react";
 
-import { UIDownIcon, UIUpIcon, UISortIcon } from "@/shared";
+import {UIDownIcon, UIUpIcon, UISortIcon, UIButton, UILoader} from "@/shared";
 import { useResizeColumns } from "@modules/users/components/users-table/hooks/useResizeColumns.ts";
 import {
     MIN_COLUMN_WIDTH,
@@ -12,17 +12,23 @@ import styles from './UsersTable.module.scss';
 
 interface IUsersTableProps {
     data: IUser[];
+    errorMessage?: string;
+    isLoading?: boolean;
     sortBy: IUserSort | null;
     onSortChange: (sort: IUserSort | null) => void;
     showUser?: (user: IUser) => void;
+    refetchUser: () => void;
 }
 
 export const UsersTable: FC<IUsersTableProps> = (
     {
         data,
+        errorMessage,
+        isLoading,
         sortBy,
         onSortChange,
         showUser,
+        refetchUser,
     }) =>
 {
     const initialWidths = useMemo(
@@ -53,6 +59,31 @@ export const UsersTable: FC<IUsersTableProps> = (
         if (sortBy?.field !== field) return <UISortIcon />;
         return sortBy.order === 'asc' ? <UIUpIcon /> : <UIDownIcon />;
     };
+
+    if (isLoading) {
+        return (
+            <section className={'container'}>
+                <UILoader />
+            </section>
+        );
+    }
+
+    if (errorMessage) {
+        return (
+            <section className="container">
+                <div className="error-block">
+                    <h3 className="error-block__title">Не удалось загрузить пользователей.</h3>
+                    <p className="error-block__decription">{errorMessage}</p>
+                    <UIButton
+                        onClick={() => refetchUser()}
+                        text={'Повторить попытку'}
+                        buttonSize={'md'}
+                        buttonVariant={'primary'}
+                    />
+                </div>
+            </section>
+        );
+    }
 
     return (
         <div className={styles['table-wrapper']}>

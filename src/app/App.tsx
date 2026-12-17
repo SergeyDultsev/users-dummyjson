@@ -33,31 +33,6 @@ const App = () => {
         />);
     }
 
-    if (error) {
-        return (
-            <section className="container">
-                <div className="error-block">
-                    <h3 className="error-block__title">Не удалось загрузить пользователей.</h3>
-                    <p className="error-block__decription">{error.message}</p>
-                    <UIButton
-                        onClick={() => refetch()}
-                        text={'Повторить попытку'}
-                        buttonSize={'md'}
-                        buttonVariant={'primary'}
-                    />
-                </div>
-            </section>
-        );
-    }
-
-    if (isLoading) {
-        return (
-            <section className={'container'}>
-                <UILoader />
-            </section>
-        );
-    }
-
     return (
         <section className={'container'}>
 
@@ -80,11 +55,14 @@ const App = () => {
 
             <UsersTable
                 data={data?.users ?? []}
+                errorMessage={error?.message}
+                isLoading={isLoading}
                 sortBy={sortBy}
                 onSortChange={(sort) => updateQuery({
                     sortBy: sort,
                 })}
                 showUser={openUserModal}
+                refetchUser={() => refetch()}
             />
 
             <UIPagination
