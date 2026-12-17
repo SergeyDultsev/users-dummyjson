@@ -6,7 +6,7 @@ export const useAllUsers = (
     limit: number,
     skip: number,
     search: string = '',
-    sortBy: IUserSort,
+    sortBy: IUserSort | null,
     filters: IUserFilters,
 ) => {
     return useQuery<IUsersResponse>({

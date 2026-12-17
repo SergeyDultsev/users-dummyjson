@@ -4,7 +4,7 @@ export const fetchUsers = async (
     limit: number,
     skip: number,
     search: string,
-    sortBy: IUserSort,
+    sortBy: IUserSort | null,
     filters: IUserFilters,
     signal: AbortSignal,
 ): Promise<IUsersResponse> => {

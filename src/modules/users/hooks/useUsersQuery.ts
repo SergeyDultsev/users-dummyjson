@@ -13,7 +13,7 @@ export const useUsersQuery = () => {
         pagination.perPage,
         (pagination.page - 1) * pagination.perPage,
         query.search,
-        query.sortBy,
+        query.sortBy ?? null,
         query.filters,
     );
 

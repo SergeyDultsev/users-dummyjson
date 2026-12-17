@@ -12,7 +12,10 @@ import styles from "./UserFilterModal.module.scss";
 
 interface UserFilterModalProps {
     filters: IUserFilters;
-    setFilter: (key: keyof IUserFilters, value: string) => void;
+    setFilter: <K extends keyof IUserFilters>(
+        key: K,
+        value: IUserFilters[K]
+    ) => void;
     resetFilters: () => void;
 }
 
