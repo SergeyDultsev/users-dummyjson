@@ -1,12 +1,12 @@
 import { type FC, useMemo } from "react";
 
-import {UIDownIcon, UIUpIcon, UISortIcon, UIButton, UILoader} from "@/shared";
+import {UIDownIcon, UIUpIcon, UISortIcon, UILoader} from "@/shared";
 import { useResizeColumns } from "@modules/users/components/users-table/hooks/useResizeColumns.ts";
 import {
     MIN_COLUMN_WIDTH,
     USER_COLUMNS
 } from "@/modules/users/components/users-table/config/users-table.config.ts";
-import type { IUser, IUserSort } from "@modules/users";
+import { ErrorMessage, type IUser, type IUserSort } from "@modules/users";
 
 import styles from './UsersTable.module.scss';
 
@@ -72,16 +72,10 @@ export const UsersTable: FC<IUsersTableProps> = (
     if (errorMessage) {
         return (
             <section className="container">
-                <div className="error-block">
-                    <h3 className="error-block__title">Не удалось загрузить пользователей.</h3>
-                    <p className="error-block__decription">{errorMessage}</p>
-                    <UIButton
-                        onClick={() => refetchUser()}
-                        text={'Повторить попытку'}
-                        buttonSize={'md'}
-                        buttonVariant={'primary'}
-                    />
-                </div>
+                <ErrorMessage
+                    errorMessage={errorMessage}
+                    refetchUser={refetchUser}
+                />
             </section>
         );
     }
@@ -155,5 +149,3 @@ export const UsersTable: FC<IUsersTableProps> = (
         </div>
     );
 };
-
-export default UsersTable;

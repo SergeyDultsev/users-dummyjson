@@ -16,27 +16,3 @@
   align-items: center;
   gap: 10px;
 }
-
-.error-block {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 20px;
-  padding: 20px;
-  width: 100%;
-  max-width: 400px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  margin-inline: auto;
-
-  &__title {
-    font-weight: 600;
-    font-size: var(--font-size-lg);
-  }
-
-  &__description {
-    font-weight: 400;
-    font-size: var(--font-size-sm);
-  }
-}

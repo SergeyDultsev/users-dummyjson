@@ -80,5 +80,3 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
         </section>
     );
 };
-
-export default UserModal;

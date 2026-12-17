@@ -42,9 +42,6 @@ export const fetchUsers = async (
 
     const response= await fetch(url, {
         method: 'GET',
-        headers: {
-            'Content-Type': 'application/json',
-        },
         signal,
     })
 

@@ -52,6 +52,15 @@
   font-display: swap;
 }
 
+/* Bold */
+@font-face {
+  font-family: 'IosevkaCharonMono';
+  src: url('/fonts/IosevkaCharonMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Bold Italic */
 @font-face {
   font-family: 'IosevkaCharonMono';

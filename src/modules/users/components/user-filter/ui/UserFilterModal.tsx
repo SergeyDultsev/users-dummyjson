@@ -26,17 +26,10 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
         key: T,
         value: IUserFilters[T] | null
     ) => {
-        if (value === null) {
-            handleReset();
-            return;
-        }
+        if (value === null && draftFilter[key] === null) return;
 
-        setDraftFilter((prev) => ({
-            ...prev,
-            [key]: value,
-        }))
-
-        setFilter(key, value as IUserFilters[T]);
+        setDraftFilter({ gender: null, role: null, [key]: value });
+        setFilter(key, value);
     }
 
     const handleReset = () => {

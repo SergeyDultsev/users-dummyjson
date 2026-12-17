@@ -55,7 +55,7 @@ export const transformUserSections = (user: IUser) => {
             key: 'companyInfo',
             title: 'Компания',
             fields: [
-                { label: 'Должность', value: user.company.department },
+                { label: 'Должность', value: user.company.title },
                 { label: 'Страна', value: user.company.address.country },
                 { label: 'Название', value: user.company?.name },
                 { label: 'Штат', value: user.company?.address.state },

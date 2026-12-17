@@ -1,6 +1,10 @@
-export { default as UsersTable } from './components/users-table/ui/UsersTable';
+export { UsersTable } from './components/users-table/ui/UsersTable';
 
-export { default as UserModal } from './components/user-details/ui/UserModal';
+export { UserModal } from './components/user-details/ui/UserModal';
+
+export { ErrorMessage } from "./components/error-message/ErrorMessage.tsx";
+
+export { UserFilterModal } from "./components/user-filter/ui/UserFilterModal.tsx";
 
 export { useAllUsers } from './api/users.queries';
 
