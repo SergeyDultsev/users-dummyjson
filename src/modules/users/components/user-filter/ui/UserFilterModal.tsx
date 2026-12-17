@@ -45,7 +45,6 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
     return (
         <section
             className={styles['user-filter-modal']}
-            onClick={(e) => e.stopPropagation()}
         >
             <h2 className={styles['user-filter-modal__title']}>
                 Фильтры пользователей

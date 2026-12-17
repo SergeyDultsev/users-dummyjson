@@ -9,7 +9,7 @@ export const useUsersQuery = () => {
     const pagination = usePagination();
     const [query, setQuery] = useState<IUserQuery>(DEFAULT_USERS_QUERY);
 
-    const { data, isLoading, error } = useAllUsers(
+    const { data, isLoading, error, refetch } = useAllUsers(
         pagination.perPage,
         (pagination.page - 1) * pagination.perPage,
         query.search,
@@ -66,6 +66,7 @@ export const useUsersQuery = () => {
         data,
         isLoading,
         error,
+        refetch,
         pagination,
         sortBy: query.sortBy,
         filters: query.filters,

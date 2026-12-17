@@ -26,7 +26,6 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
     return (
         <section
             className={styles['user-modal']}
-            onClick={(e) => e.stopPropagation()}
         >
             <div className={styles['user-modal__header']}>
                 <img

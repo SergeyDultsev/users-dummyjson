@@ -10,6 +10,7 @@ const App = () => {
         data,
         isLoading,
         error,
+        refetch,
         pagination,
         sortBy,
         filters,
@@ -39,7 +40,7 @@ const App = () => {
                     <h3 className="error-block__title">Не удалось загрузить пользователей.</h3>
                     <p className="error-block__decription">{error.message}</p>
                     <UIButton
-                        onClick={() => location.reload()}
+                        onClick={() => refetch()}
                         text={'Повторить попытку'}
                         buttonSize={'md'}
                         buttonVariant={'primary'}

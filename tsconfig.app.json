@@ -22,13 +22,12 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    "baseUrl": "src",
     "paths": {
-      "@/*": ["*"],
-      "@app/*": ["app/*"],
-      "@assets/*": ["assets/*"],
-      "@modules/*": ["modules/*"],
-      "@shared/*": ["shared/*"],
+      "@/*": ["./src/*"],
+      "@app/*": ["./src/app/*"],
+      "@assets/*": ["./src/assets/*"],
+      "@modules/*": ["./src/modules/*"],
+      "@shared/*": ["./src/shared/*"]
     }
   },
   "include": ["src"]
