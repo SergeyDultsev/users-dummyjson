@@ -1,5 +1,5 @@
 import { type IUser, UserModal, UsersTable, useUsersQuery } from "@modules/users";
-import { UIButton, UIFilterIcon, UIInput, UILoader, UIPagination } from "@/shared";
+import { UIButton, UIFilterIcon, UIInput, UIPagination } from "@/shared";
 import { UserFilterModal } from "@modules/users/components/user-filter/ui/UserFilterModal.tsx";
 import { useModal } from "@app/providers/Modal/useModal.ts";
 

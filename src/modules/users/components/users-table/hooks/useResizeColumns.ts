@@ -34,7 +34,10 @@ export const useResizeColumns = (
 
                 const handleMouseMove = (moveEvent: MouseEvent): void => {
                     const delta = moveEvent.clientX - startX;
-                    const newWidth = Math.max(MIN_COLUMN_WIDTH, startWidth + delta);
+                    const newWidth = Math.max(
+                        MIN_COLUMN_WIDTH,
+                        startWidth + delta
+                    );
 
                     setColumnWidths((prevWidths) => {
                         if (prevWidths[columnIndex] === newWidth) return prevWidths;

@@ -94,8 +94,7 @@ export const UsersTable: FC<IUsersTableProps> = (
                         <col
                             key={col.key}
                             style={{
-                                width: columnWidths[idx],
-                                minWidth: MIN_COLUMN_WIDTH,
+                                width: `${columnWidths[idx]}px`,
                             }}
                         />
                     ))}

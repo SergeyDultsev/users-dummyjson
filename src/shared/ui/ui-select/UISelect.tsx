@@ -9,7 +9,7 @@ export interface ISelectOption<T> {
 interface ISelectProps<T extends string | number | null> {
     options: ISelectOption<T>[];
     value: T;
-    onChange: (value: number | string) => void;
+    onChange: (value: number | string | null) => void;
     direction: 'top' | 'bottom';
     className?: string;
 }

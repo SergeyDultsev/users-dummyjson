@@ -93,7 +93,11 @@ const UIPagination: React.FC<IPropsPagination> = ({
               <UISelect
                   options={VARIANTS_PER_PAGE}
                   value={limit}
-                  onChange={(value: number) => onPerPageChange(value)}
+                  onChange={(value) => {
+                      if (typeof value === "number") {
+                          onPerPageChange(value);
+                      }
+                  }}
                   direction={'top'}
               />
               из {total}
