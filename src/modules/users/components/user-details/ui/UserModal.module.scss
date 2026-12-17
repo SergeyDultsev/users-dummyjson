@@ -55,31 +55,12 @@
     font-size: var(--font-size-lg);
     padding: 10px 0;
     border-bottom: 1px solid var(--color-border);
-
-    button {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font: inherit;
-    }
   }
 
   &__info-body {
-    display: none;
-
-    &--active {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
   &__info-row {

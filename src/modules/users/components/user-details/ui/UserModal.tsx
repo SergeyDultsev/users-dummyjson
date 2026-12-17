@@ -11,18 +11,6 @@ import {UIDownIcon, UIUpIcon} from "@/shared";
 export const UserModal: FC<{ user: IUser }> = ({ user }) => {
     const userSections = transformUserSections(user);
 
-    const [hiddenSections, setHiddenSections] = useState<tSectionKey[]>([]);
-
-    const toggleSectionHide = (key: tSectionKey) => {
-        setHiddenSections(prev =>
-            prev.includes(key) ? prev.filter(item => item !== key) : [...prev, key]
-        );
-    };
-
-    const getIsHiddenIcon = (value: boolean) => {
-        return value ? <UIDownIcon /> : <UIUpIcon />;
-    }
-
     return (
         <section
             className={styles['user-modal']}
@@ -38,7 +26,6 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
 
             <div className={styles['user-modal__body']}>
                 {userSections.map(section => {
-                    const isHidden = hiddenSections.includes(section.key);
 
                     return (
                             <div className={styles['user-modal__info']}
@@ -47,20 +34,14 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
                                 <h3 className={styles['user-modal__info-title']}>
                                     <button
                                         type="button"
-                                        onClick={() => toggleSectionHide(section.key)}
-                                        aria-expanded={!isHidden}
                                     >
-                                        {section.title} {(getIsHiddenIcon(isHidden))}
+                                        {section.title}
                                     </button>
                                 </h3>
 
 
                                 <section
-                                    className={
-                                        isHidden
-                                            ? `${styles['user-modal__info-body']} ${styles['user-modal__info-body--active']}`
-                                            : styles['user-modal__info-body']
-                                    }
+                                    className={styles['user-modal__info-body']}
                                 >
                                     {section.fields.map((field) => (
                                         <article
