@@ -40,10 +40,7 @@ export const fetchUsers = async (
 
     const url = `${apiUrl}${endpoint}?${params.toString()}`;
 
-    const response= await fetch(url, {
-        method: 'GET',
-        signal,
-    })
+    const response = await fetch(url, { signal });
 
     if (!response.ok) {
         throw new Error(`HTTP ошибка! статус: ${response.status} ${response.statusText}`);

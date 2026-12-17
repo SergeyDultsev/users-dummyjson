@@ -96,35 +96,35 @@ export const UsersTable: FC<IUsersTableProps> = (
                 </colgroup>
 
                 <thead className={styles['table-head']}>
-                <tr>
-                    {USER_COLUMNS.map((col, idx) => (
-                        <th
-                            key={col.key}
-                            scope="col"
-                            className={styles['table-header']}
-                        >
-                            {col.sortField ? (
-                                <button
-                                    className={styles['table-header__label']}
-                                    type="button"
-                                    onClick={() => col.sortField && toggleSort(col.sortField)}
-                                    aria-label={`Сортировать по ${col.label}`}
-                                >
-                                    {col.label} {getSortIcon(col.sortField)}
-                                </button>
-                            ) : (
-                                <div className={styles['table-header__label']}>
-                                    {col.label}
-                                </div>
-                            )}
+                    <tr>
+                        {USER_COLUMNS.map((col, idx) => (
+                            <th
+                                key={col.key}
+                                scope="col"
+                                className={styles['table-header']}
+                            >
+                                {col.sortField ? (
+                                    <button
+                                        className={styles['table-header__label']}
+                                        type="button"
+                                        onClick={() => col.sortField && toggleSort(col.sortField)}
+                                        aria-label={`Сортировать по ${col.label}`}
+                                    >
+                                        {col.label} {getSortIcon(col.sortField)}
+                                    </button>
+                                ) : (
+                                    <div className={styles['table-header__label']}>
+                                        {col.label}
+                                    </div>
+                                )}
 
-                            <div
-                                className={styles['resize-handle']}
-                                onMouseDown={handleMouseDown(idx)}
-                            />
-                        </th>
-                    ))}
-                </tr>
+                                <div
+                                    className={styles['resize-handle']}
+                                    onMouseDown={handleMouseDown(idx)}
+                                />
+                            </th>
+                        ))}
+                    </tr>
                 </thead>
 
                 <tbody className={styles['table-body']}>
