@@ -6,6 +6,7 @@ export const fetchUsers = async (
     search: string,
     sortBy: IUserSort,
     filters: IUserFilters,
+    signal: AbortSignal,
 ): Promise<IUsersResponse> => {
     const apiUrl = import.meta.env.VITE_API_URL;
     const params = new URLSearchParams();
@@ -44,6 +45,7 @@ export const fetchUsers = async (
         headers: {
             'Content-Type': 'application/json',
         },
+        signal,
     })
 
     if (!response.ok) {

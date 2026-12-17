@@ -10,13 +10,14 @@ export const useAllUsers = (
     filters: IUserFilters,
 ) => {
     return useQuery<IUsersResponse>({
-        queryKey: ['users', { limit, skip, search, sortBy, filters }],
-        queryFn: () => fetchUsers(
+        queryKey: ['users', { limit, skip, search, sortBy, filters,  }],
+        queryFn: ({ signal }) => fetchUsers(
             limit,
             skip,
             search,
             sortBy,
-            filters
+            filters,
+            signal
         ),
         placeholderData: keepPreviousData,
     });
