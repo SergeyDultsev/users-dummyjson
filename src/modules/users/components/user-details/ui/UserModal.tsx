@@ -1,12 +1,10 @@
-import { type FC, useState } from "react";
+import { type FC } from "react";
 
 import styles from './UserModal.module.scss';
 import type { IUser } from "@modules/users";
 import {
     transformUserSections,
-    type tSectionKey
 } from "@modules/users/components/user-details/utils/transformUserSections.ts";
-import {UIDownIcon, UIUpIcon} from "@/shared";
 
 export const UserModal: FC<{ user: IUser }> = ({ user }) => {
     const userSections = transformUserSections(user);
