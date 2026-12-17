@@ -22,18 +22,21 @@ interface UserFilterModalProps {
 export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, resetFilters }) => {
     const [draftFilter, setDraftFilter] = useState<IUserFilters>(filters);
 
-    const updFilter = (key: keyof IUserFilters, value: string | number) => {
-        if (value === null) return handleReset();
-
-        const stringValue = String(value);
+    const updFilter = <T extends keyof IUserFilters>(
+        key: T,
+        value: IUserFilters[T] | null
+    ) => {
+        if (value === null) {
+            handleReset();
+            return;
+        }
 
         setDraftFilter((prev) => ({
             ...prev,
-            gender: key === "gender" ? stringValue : null,
-            role: key === "role" ? stringValue : null,
+            [key]: value,
         }))
 
-        setFilter(key, String(value))
+        setFilter(key, value as IUserFilters[T]);
     }
 
     const handleReset = () => {
@@ -59,7 +62,7 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
                     <UISelect
                         options={GENDER_FILTER_VARIANT}
                         value={draftFilter.gender}
-                        onChange={(value) => updFilter("gender", value)}
+                        onChange={(value) => updFilter('gender', value as IUserFilters['gender'])}
                         direction={'bottom'}
                     />
                 </div>
@@ -68,7 +71,7 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
                     <UISelect
                         options={ROLE_FILTER_VARIANT}
                         value={draftFilter.role}
-                        onChange={(value) => updFilter("role", value)}
+                        onChange={(value) => updFilter('role', value as IUserFilters['role'])}
                         direction={'bottom'}
                     />
                 </div>

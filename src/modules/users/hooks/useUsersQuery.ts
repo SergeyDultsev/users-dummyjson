@@ -30,9 +30,9 @@ export const useUsersQuery = () => {
         updateQuery({ search });
     });
 
-    const updateFilter = <K extends keyof IUserFilters>(
-        key: K,
-        value: IUserFilters[K]
+    const updateFilter = <T extends keyof IUserFilters>(
+        key: T,
+        value: IUserFilters[T]
     ) => {
         setQuery(prev => ({
             ...prev,
