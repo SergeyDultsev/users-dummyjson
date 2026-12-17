@@ -7,12 +7,38 @@ interface IResizeColumns {
     handleMouseDown: (columnIndex: tColumnIndex) => (event: ReactMouseEvent<HTMLElement>) => void;
 }
 
+const getInitialWidths = (
+    storageKey: string,
+    defaultColumnWidths: number[],
+): number[] => {
+    const raw = localStorage.getItem(storageKey);
+
+    if (!raw) {
+        return [...defaultColumnWidths];
+    }
+
+    try {
+        const saved = JSON.parse(raw) as number[];
+        return Array.isArray(saved) ? saved : [...defaultColumnWidths];
+    } catch {
+        return [...defaultColumnWidths];
+    }
+}
+
+const saveWidths = (
+    storageKey: string,
+    widths: number[]
+): void => {
+    localStorage.setItem(storageKey, JSON.stringify(widths));
+}
+
 export const useResizeColumns = (
     DEFAULT_WIDTHS_COLUMNS: number[],
     MIN_COLUMN_WIDTH: number,
+    storageKey: string,
 ): IResizeColumns => {
     const [columnWidths, setColumnWidths] = useState<number[]>(
-        () => [...DEFAULT_WIDTHS_COLUMNS]
+        () => getInitialWidths(storageKey, DEFAULT_WIDTHS_COLUMNS),
     );
 
     const widthsRef = useRef(columnWidths);
@@ -52,6 +78,8 @@ export const useResizeColumns = (
                     document.removeEventListener('mouseup', handleMouseUp);
                     document.body.style.userSelect = '';
                     document.body.style.cursor = '';
+
+                    saveWidths(storageKey, widthsRef.current);
                 };
 
                 document.addEventListener('mousemove', handleMouseMove);

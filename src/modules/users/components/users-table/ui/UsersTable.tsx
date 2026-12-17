@@ -38,7 +38,8 @@ export const UsersTable: FC<IUsersTableProps> = (
 
     const { columnWidths, handleMouseDown } = useResizeColumns(
         initialWidths,
-        MIN_COLUMN_WIDTH
+        MIN_COLUMN_WIDTH,
+        'users-columns-width',
     );
 
     const toggleSort = (key: IUserSort['field']) => {
