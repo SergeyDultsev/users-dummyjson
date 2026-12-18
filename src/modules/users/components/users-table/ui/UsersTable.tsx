@@ -71,12 +71,19 @@ export const UsersTable: FC<IUsersTableProps> = (
 
     if (errorMessage) {
         return (
-            <section className="container">
-                <ErrorMessage
-                    errorMessage={errorMessage}
-                    refetchUser={refetchUser}
-                />
-            </section>
+            <ErrorMessage
+                errorMessage={errorMessage}
+                refetchUser={refetchUser}
+            />
+        );
+    }
+
+    if (data.length === 0) {
+        return (
+            <ErrorMessage
+                errorMessage={'Пусто'}
+                refetchUser={refetchUser}
+            />
         );
     }
 

@@ -26,16 +26,13 @@ export const fetchUsers = async (
 
     const hasSearch= search.trim().length > 0;
 
-    if (hasSearch) {
-        endpoint = 'users/search';
-        params.set('q', search.trim());
-    }
-
     if (activeFilter) {
         endpoint = 'users/filter';
-
         params.set('key', activeFilter[0]);
         params.set('value', activeFilter[1]);
+    } else if (hasSearch) {
+        endpoint = 'users/search';
+        params.set('q', search.trim())
     }
 
     const url = `${apiUrl}${endpoint}?${params.toString()}`;
