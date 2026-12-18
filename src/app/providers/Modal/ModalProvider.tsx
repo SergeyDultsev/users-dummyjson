@@ -1,7 +1,7 @@
 import {
     type FC,
     type ReactNode,
-    useCallback,
+    useCallback, useEffect,
     useMemo,
     useState,
 } from "react";
@@ -30,6 +30,18 @@ export const ModalProvider: FC<tModalProviderProps> = ({ children }) => {
         closeModal,
     }), [isOpen, openModal, closeModal]);
 
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const escapeKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') closeModal()
+        }
+
+        document.addEventListener('keydown', escapeKeyDown)
+
+        return () => document.removeEventListener('keydown', escapeKeyDown);
+    }, [isOpen, closeModal]);
+
     return (
         <ModalContext.Provider value={value}>
             {children}
@@ -39,7 +51,11 @@ export const ModalProvider: FC<tModalProviderProps> = ({ children }) => {
                     className={'modal-overlay'}
                     onClick={closeModal}
                 >
-                    <div onClick={(e) => e.stopPropagation()}>
+                    <div
+                        role='dialog'
+                        aria-modal='true'
+                        onClick={(e) => e.stopPropagation()}
+                    >
                         {isOpen}
                     </div>
                 </div>
