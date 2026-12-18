@@ -4,7 +4,7 @@ import { UIButton, UIFilterIcon, UIInput, UIPagination } from "@/shared";
 import { useModal } from "@app/providers/Modal/useModal.ts";
 
 const App = () => {
-    const { openModal } = useModal();
+    const { openModal, closeModal } = useModal();
 
     const {
         data,
@@ -23,7 +23,10 @@ const App = () => {
     } = useUsersQuery();
 
     const openUserModal = (user: IUser) => {
-        openModal(<UserModal user={user} />);
+        openModal(<UserModal
+            user={user}
+            close={closeModal}
+        />);
     };
 
     const openUserFilterModal = () => {
@@ -31,6 +34,7 @@ const App = () => {
             filters={filters}
             setFilter={updateFilter}
             resetFilters={resetFilters}
+            close={closeModal}
         />);
     }
 

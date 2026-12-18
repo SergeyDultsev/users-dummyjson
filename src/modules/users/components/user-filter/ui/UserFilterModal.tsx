@@ -19,9 +19,10 @@ interface UserFilterModalProps {
         value: IUserFilters[K]
     ) => void;
     resetFilters: () => void;
+    close: () => void;
 }
 
-export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, resetFilters }) => {
+export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, resetFilters, close }) => {
     const [draftFilter, setDraftFilter] = useState<IUserFilters>(filters);
 
     const updFilter = <T extends keyof IUserFilters>(
@@ -73,6 +74,12 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
                     onClick={handleReset}
                     text={'Сбросить'}
                     buttonVariant={'secondary'}
+                    buttonSize={'lg'}
+                />
+                <UIButton
+                    onClick={close}
+                    text={'Закрыть'}
+                    buttonVariant={'primary'}
                     buttonSize={'lg'}
                 />
             </div>

@@ -6,8 +6,14 @@ import {
 } from "@modules/users/components/user-details/utils/transformUserSections.ts";
 
 import styles from './UserModal.module.scss';
+import {UIButton} from "@/shared";
 
-export const UserModal: FC<{ user: IUser }> = ({ user }) => {
+interface IUserModalProps {
+    user: IUser;
+    close: () => void;
+}
+
+export const UserModal: FC<IUserModalProps> = ({ user, close }) => {
     const userSections = transformUserSections(user);
 
     return (
@@ -21,6 +27,13 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
                     className={styles['user-modal__avatar']}
                 />
                 <h2 className={styles['user-modal__name']}>{user.lastName} {user.firstName} {user.maidenName} ({user.role})</h2>
+
+                <UIButton
+                    onClick={close}
+                    text={'Закрыть'}
+                    buttonVariant={'primary'}
+                    buttonSize={'lg'}
+                />
             </div>
 
             <div className={styles['user-modal__body']}>
