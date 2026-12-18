@@ -80,10 +80,7 @@ export const UsersTable: FC<IUsersTableProps> = (
 
     if (data.length === 0) {
         return (
-            <ErrorMessage
-                errorMessage={'Пусто'}
-                refetchUser={refetchUser}
-            />
+            <h3 className={styles['message-empty']}>Не удалось загрузить пользователей :(</h3>
         );
     }
 

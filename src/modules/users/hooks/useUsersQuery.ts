@@ -47,6 +47,7 @@ export const useUsersQuery = () => {
                 gender: key === 'gender' ? (value as IUserFilters['gender']) : null,
                 role: key === 'role' ? (value as IUserFilters['role']) : null,
             },
+            search: '',
         }));
 
         pagination.handlePageChange(1);
@@ -75,6 +76,7 @@ export const useUsersQuery = () => {
         pagination,
         sortBy: query.sortBy,
         filters: query.filters,
+        search: query.search,
         updateQuery,
         updateSearch,
         updateFilter,

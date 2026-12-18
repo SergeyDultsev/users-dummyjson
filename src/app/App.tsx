@@ -14,6 +14,7 @@ const App = () => {
         pagination,
         sortBy,
         filters,
+        search,
         updateQuery,
         updateSearch,
         updateFilter,
@@ -41,6 +42,7 @@ const App = () => {
                     placeholder={'Поиск'}
                     type={'search'}
                     variant={'search'}
+                    value={search}
                     onChange={(s) => updateSearch(s)}
                 />
 
