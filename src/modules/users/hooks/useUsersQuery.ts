@@ -4,6 +4,7 @@ import { DEFAULT_USERS_QUERY } from "@modules/users";
 import { useAllUsers } from "@modules/users";
 import type { IUserQuery } from "@modules/users";
 import type { IUserFilters } from "@modules/users/interface/IUser.ts";
+import { EMPTY_USER_FILTERS } from "@modules/users/api/users.constants.ts";
 
 export const useUsersQuery = () => {
     const pagination = usePagination();
@@ -26,8 +27,13 @@ export const useUsersQuery = () => {
         pagination.handlePageChange(1);
     };
 
+    // API не поддерживает поиск вместе с фильтрацией
+    // Непустой запрос сбрасывает фильтры, а выбор фильтров очистит поиск
     const updateSearch = useDebounce((search: string) => {
-        updateQuery({ search });
+        const q = search.trim();
+        updateQuery(q ?
+            { search: q, filters: EMPTY_USER_FILTERS } :
+            { search: '' });
     });
 
     const updateFilter = <T extends keyof IUserFilters>(
@@ -50,8 +56,7 @@ export const useUsersQuery = () => {
         setQuery(prev => ({
             ...prev,
             filters: {
-                gender: null,
-                role: null,
+                ...EMPTY_USER_FILTERS
             },
         }));
 

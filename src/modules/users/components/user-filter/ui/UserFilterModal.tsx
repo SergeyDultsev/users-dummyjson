@@ -7,6 +7,8 @@ import {
     GENDER_FILTER_VARIANT,
     ROLE_FILTER_VARIANT
 } from "@modules/users/components/user-filter/config/user-filter.config.ts";
+import { EMPTY_USER_FILTERS } from "@modules/users/api/users.constants.ts";
+
 
 import styles from "./UserFilterModal.module.scss";
 
@@ -28,16 +30,12 @@ export const UserFilterModal: FC<UserFilterModalProps> = ({ filters, setFilter, 
     ) => {
         if (value === null && draftFilter[key] === null) return;
 
-        setDraftFilter({ gender: null, role: null, [key]: value });
+        setDraftFilter({ ...EMPTY_USER_FILTERS, [key]: value });
         setFilter(key, value);
     }
 
     const handleReset = () => {
-        setDraftFilter({
-            gender: null,
-            role: null,
-        });
-
+        setDraftFilter(EMPTY_USER_FILTERS);
         resetFilters();
     };
 
