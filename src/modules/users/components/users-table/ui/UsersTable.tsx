@@ -100,6 +100,7 @@ export const UsersTable: FC<IUsersTableProps> = (
                             }}
                         />
                     ))}
+                    <col /> {/* заполнитель: забирает остаток */}
                 </colgroup>
 
                 <thead className={styles['table-head']}>
@@ -131,26 +132,25 @@ export const UsersTable: FC<IUsersTableProps> = (
                                 />
                             </th>
                         ))}
+                        <th aria-hidden className={styles['table-header']} /> {/* заполнитель: забирает остаток */}
                     </tr>
                 </thead>
 
                 <tbody className={styles['table-body']}>
-                {data.map((user) => (
-                    <tr
-                        key={user.id}
-                        className={styles['table-row']}
-                        onClick={() => showUser?.(user)}
-                    >
-                        {USER_COLUMNS.map((col) => (
-                            <td
-                                key={col.key}
-                                className={styles['table-cell']}
-                            >
-                                {col.render(user)}
-                            </td>
-                        ))}
-                    </tr>
-                ))}
+                    {data.map((user) => (
+                        <tr
+                            key={user.id}
+                            className={styles['table-row']}
+                            onClick={() => showUser?.(user)}
+                        >
+                            {USER_COLUMNS.map((col) => (
+                                <td key={col.key} className={styles['table-cell']}>
+                                    {col.render(user)}
+                                </td>
+                            ))}
+                            <td aria-hidden className={styles['table-cell']} /> {/* заполнитель: забирает остаток */}
+                        </tr>
+                    ))}
                 </tbody>
             </table>
         </div>

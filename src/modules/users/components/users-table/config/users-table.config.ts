@@ -44,14 +44,14 @@ export const USER_COLUMNS: IUserColumn[] = [
         key: 'email',
         label: 'Почта',
         sortField: 'email',
-        widthColumn: 100,
+        widthColumn: 260,
         render: (user) => user.email
     },
     {
         key: 'phone',
         label: 'Номер телефона',
         sortField: 'phone',
-        widthColumn: 100,
+        widthColumn: 150,
         render: (user) => user.phone
     },
     {
@@ -83,7 +83,7 @@ export const USER_COLUMNS: IUserColumn[] = [
     {
         key: 'address',
         label: 'Адрес',
-        widthColumn: 100,
+        widthColumn: 170,
         render: (user) => user.address.address
     },
 ];
