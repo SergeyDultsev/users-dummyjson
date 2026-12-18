@@ -1,10 +1,11 @@
 import { type FC } from "react";
 
-import styles from './UserModal.module.scss';
 import type { IUser } from "@modules/users";
 import {
     transformUserSections,
 } from "@modules/users/components/user-details/utils/transformUserSections.ts";
+
+import styles from './UserModal.module.scss';
 
 export const UserModal: FC<{ user: IUser }> = ({ user }) => {
     const userSections = transformUserSections(user);
@@ -30,11 +31,7 @@ export const UserModal: FC<{ user: IUser }> = ({ user }) => {
                                  key={section.key}
                             >
                                 <h3 className={styles['user-modal__info-title']}>
-                                    <button
-                                        type="button"
-                                    >
-                                        {section.title}
-                                    </button>
+                                    {section.title}
                                 </h3>
 
 
