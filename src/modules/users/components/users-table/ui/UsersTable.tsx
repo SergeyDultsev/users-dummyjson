@@ -80,7 +80,7 @@ export const UsersTable: FC<IUsersTableProps> = (
 
     if (data.length === 0) {
         return (
-            <h3 className={styles['message-empty']}>Не удалось загрузить пользователей :(</h3>
+            <h3 className={styles['message-empty']}>Пользователей не нашлось :(</h3>
         );
     }
 

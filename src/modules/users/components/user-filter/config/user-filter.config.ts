@@ -4,7 +4,7 @@ import type { TGender, TRole } from '@modules/users/interface/IUser';
 export const GENDER_FILTER_VARIANT: ISelectOption<TGender | null>[] = [
     {
         value: null,
-        label: 'Все',
+        label: 'По умолчанию',
     },
     {
         value: 'male',
@@ -19,7 +19,7 @@ export const GENDER_FILTER_VARIANT: ISelectOption<TGender | null>[] = [
 export const ROLE_FILTER_VARIANT: ISelectOption<TRole | null>[] = [
     {
         value: null,
-        label: 'Все',
+        label: 'По умолчанию',
     },
     {
         value: 'user',

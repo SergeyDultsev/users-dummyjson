@@ -34,10 +34,10 @@ export const ModalProvider: FC<tModalProviderProps> = ({ children }) => {
         if (!isOpen) return;
 
         const escapeKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') closeModal()
+            if (e.key === 'Escape') closeModal();
         }
 
-        document.addEventListener('keydown', escapeKeyDown)
+        document.addEventListener('keydown', escapeKeyDown);
 
         return () => document.removeEventListener('keydown', escapeKeyDown);
     }, [isOpen, closeModal]);

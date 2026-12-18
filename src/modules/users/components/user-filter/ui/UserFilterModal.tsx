@@ -1,5 +1,4 @@
 import { type FC, useState } from "react";
-
 import type { IUserFilters } from "@modules/users/interface/IUser.ts";
 import { UIButton } from "@/shared";
 import { UISelect } from "@shared/ui/ui-select/UISelect.tsx";
@@ -8,7 +7,6 @@ import {
     ROLE_FILTER_VARIANT
 } from "@modules/users/components/user-filter/config/user-filter.config.ts";
 import { EMPTY_USER_FILTERS } from "@modules/users/api/users.constants.ts";
-
 
 import styles from "./UserFilterModal.module.scss";
 

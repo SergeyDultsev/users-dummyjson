@@ -1,12 +1,9 @@
 import { type FC } from "react";
-
 import type { IUser } from "@modules/users";
-import {
-    transformUserSections,
-} from "@modules/users/components/user-details/utils/transformUserSections.ts";
+import { transformUserSections } from "@modules/users/components/user-details/utils/transformUserSections.ts";
+import { UIButton } from "@/shared";
 
 import styles from './UserModal.module.scss';
-import {UIButton} from "@/shared";
 
 interface IUserModalProps {
     user: IUser;

@@ -1,6 +1,5 @@
 import type { IUserQuery } from "@modules/users";
 
-
 export const EMPTY_USER_FILTERS = {
     gender: null,
     role: null,

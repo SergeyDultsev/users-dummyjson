@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import type {IUserFilters, IUserSort, IUsersResponse} from "@modules/users/interface/IUser.ts";
+import type { IUserFilters, IUserSort, IUsersResponse } from "@modules/users/interface/IUser.ts";
 import { fetchUsers } from "@/modules/users/api/users.api.ts";
 
 export const useAllUsers = (
